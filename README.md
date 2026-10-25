@@ -1,6 +1,6 @@
 # Amantti · E-commerce de maquillaje en PHP y MySQL
 
-Tienda virtual de maquillaje con catálogo para clientes y un **panel administrativo** para gestionar productos, categorías, proveedores, usuarios y estados. Es un proyecto académico del **SENA (Tecnólogo ADSI)** desarrollado en equipo; participé en el modelado de la base de datos relacional, la arquitectura de la información y el diseño de la interfaz.
+Tienda virtual de maquillaje con catálogo para clientes y un **panel administrativo** para gestionar productos, categorías, proveedores, usuarios y estados. La desarrollé **de forma individual** como uno de mis primeros proyectos. Esta es la versión 1; estoy preparando la versión 2 en Laravel 13 en este mismo repositorio.
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
@@ -91,13 +91,13 @@ amantti-ecommerce-php/
 
 **Mejoras pendientes:** tokens CSRF en los formularios, escape de salida (`htmlspecialchars`) en todas las vistas, validación del tipo MIME real de las imágenes y configuración de la conexión mediante variables de entorno.
 
-## 👥 Créditos
+## 📝 Créditos
 
-Proyecto académico desarrollado en equipo durante el programa **Tecnólogo en Análisis y Desarrollo de Sistemas de Información** del SENA. Las imágenes de productos pertenecen a sus respectivas marcas y se usan solo con fines educativos.
+Proyecto individual de mi autoría. Las imágenes de productos pertenecen a sus respectivas marcas y se usan solo como contenido de ejemplo, sin fines comerciales.
 
 ## 👤 Autor
 
-**Juan David Rosero Reyes** · Desarrollador web junior
+**Juan David Rosero Reyes** · Desarrollador web full stack
 
 [![Portafolio](https://img.shields.io/badge/Portafolio-juan--roserodev.github.io-0A66C2?style=flat&logo=githubpages&logoColor=white)](https://juan-roserodev.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-david--reyes--dev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/david-reyes-dev)
