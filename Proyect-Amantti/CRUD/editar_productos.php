@@ -1,6 +1,7 @@
 <?php
 require_once("../Suministros/verificar_admin.php");
 include('../Suministros/conexion.php');
+require '../Suministros/imagenes.php';
 
 // Obtener y normalizar los datos del formulario
 $id = (int) ($_POST['id'] ?? 0);
@@ -11,19 +12,9 @@ $cantidad = (int) ($_POST['cantidad'] ?? 0);
 $estado = (int) ($_POST['estado'] ?? 0);
 $categoria = (int) ($_POST['categoria'] ?? 0);
 $proveedor = (int) ($_POST['proveedor'] ?? 0);
-$imagen = isset($_FILES['imagen']['name']) ? basename($_FILES['imagen']['name']) : '';
+$imagen = guardar_imagen('imagen');
 
-if ($imagen !== '') {
-    // Solo se aceptan archivos de imagen
-    $extensionesPermitidas = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-    $extension = strtolower(pathinfo($imagen, PATHINFO_EXTENSION));
-    if (!in_array($extension, $extensionesPermitidas, true)) {
-        echo "Formato de imagen no permitido";
-        exit;
-    }
-
-    move_uploaded_file($_FILES['imagen']['tmp_name'], '../Img/' . $imagen);
-
+if ($imagen !== null) {
     // Consulta preparada que también actualiza la imagen
     $stmt = $conexion->prepare(
         "UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, cantidad = ?, estado = ?,

@@ -1,15 +1,10 @@
 <?php
-$host = 'localhost';
-$usuario = 'root';
-$contrasena = '';
-$base_datos = 'amantti';
-
-// Crea la conexión a la base de datos
-$conexion = new mysqli($host, $usuario, $contrasena, $base_datos);
-
-// Verificar la conexión
-if ($conexion->connect_error) {
-    die("Error de conexión: " . $conexion->connect_error);
-} else {
-    // Conexión exitosa
-}
+// Los valores por defecto son los de XAMPP. En un servidor se cambian con variables de entorno,
+// así la contraseña de la base de datos no queda escrita en el repositorio.
+$conexion = new mysqli(
+    getenv('DB_HOST') ?: 'localhost',
+    getenv('DB_USUARIO') ?: 'root',
+    getenv('DB_CLAVE') ?: '',
+    getenv('DB_NOMBRE') ?: 'amantti',
+);
+$conexion->set_charset('utf8mb4');
