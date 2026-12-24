@@ -10,6 +10,16 @@ $sitio = rtrim($sitio, '/');
 $raiz = parse_url($sitio, PHP_URL_PATH) . '/Proyect-Amantti/';
 $proyecto = dirname(__DIR__) . '/Proyect-Amantti/';
 
+// Lo que muestran WhatsApp y LinkedIn cuando alguien comparte el enlace. La imagen debe ir con la dirección completa.
+$compartir = <<<HTML
+<meta property="og:type" content="website">
+    <meta property="og:title" content="Amantti, tienda de maquillaje en PHP y MySQL">
+    <meta property="og:description" content="Demostración: escoge un tono, arma tu bolsa y haz un pedido de prueba.">
+    <meta property="og:url" content="https://juan-roserodev.github.io/amantti/">
+    <meta property="og:image" content="https://juan-roserodev.github.io/amantti/compartir.png">
+    <meta name="twitter:card" content="summary_large_image">
+HTML;
+
 /** Cambia un texto y se queja si no estaba: así un cambio en la tienda no deja la copia mal hecha en silencio. */
 function cambiar(string $pagina, string $buscar, string $poner): string
 {
@@ -23,7 +33,7 @@ function cambiar(string $pagina, string $buscar, string $poner): string
 
 function sacar(string $pagina): string
 {
-    global $sitio, $raiz;
+    global $sitio, $raiz, $compartir;
     $html = file_get_contents("$sitio/Proyect-Amantti/$pagina");
 
     // Las direcciones absolutas pasan a relativas, también las del JSON de la bolsa (con \/).
@@ -31,7 +41,7 @@ function sacar(string $pagina): string
     $html = str_replace([$raiz, str_replace('/', '\/', $raiz)], '', $html);
 
     $html = cambiar($html, '<a href="Views/login.php">Entrar</a>', '');
-    $html = cambiar($html, '<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"');
+    $html = cambiar($html, '<meta name="theme-color"', '<meta name="robots" content="noindex">' . "\n    $compartir\n    " . '<meta name="theme-color"');
     $html = cambiar($html, '<header class="barra">', '<aside class="demostracion" aria-label="Aviso">Es una demostración: nada se cobra ni se envía. <a href="/">Volver al portafolio</a></aside>' . PHP_EOL . '    <header class="barra">');
     $html = cambiar($html, 'los pedidos se guardan, pero no se cobran ni se envían', 'nada se cobra ni se envía');
 
@@ -55,6 +65,7 @@ foreach (['bolsa.js', 'pedido.js'] as $archivo) {
     copy($proyecto . "Js/$archivo", "$salida/Js/$archivo");
 }
 copy(__DIR__ . '/demo.js', "$salida/Js/demo.js");
+copy(__DIR__ . '/compartir.png', "$salida/compartir.png");
 
 file_put_contents("$salida/index.html", sacar('Views/Cliente/index.php'));
 
