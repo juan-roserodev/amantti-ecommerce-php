@@ -7,7 +7,7 @@ $seccion = 'categorias';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Editar categoría</h1>
         </div>
@@ -28,6 +28,11 @@ require '../Views/Administrador/partes/encabezado.php';
                 <div class="mb-4 col-12">
                     <label for="Nombre" class="form-label">Nombre</label>
                     <input type="text" class="form-control" name="nombre" id="Nombre" placeholder="Nombre" required value="<?= e($row['nombre']) ?>">
+                </div>
+                <div class="mb-4 col-12">
+                    <label for="Color" class="form-label">Tono en la tienda</label>
+                    <input type="color" class="form-control form-control-color" name="color" id="Color" value="<?= e(color_valido($row['color']) ? $row['color'] : '#7c4df0') ?>" required>
+                    <div class="form-text">Con este color se pintan su casilla en la paleta y su franja del catálogo.</div>
                 </div>
                 <div class="mb-4 col-12">
                     <label for="Estado" class="form-label">Estado</label>

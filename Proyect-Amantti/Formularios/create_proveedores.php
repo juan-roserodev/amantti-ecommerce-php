@@ -7,7 +7,7 @@ $seccion = 'proveedores';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Nuevo proveedor</h1>
         </div>

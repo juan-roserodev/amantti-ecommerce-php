@@ -2,17 +2,26 @@
 require_once '../Suministros/verificar_admin.php';
 require '../Suministros/conexion.php';
 
+$errores = [
+    'existente' => 'Ese correo ya tiene una cuenta. Usa otro.',
+    'contraseña_invalida' => 'La contraseña no cumple. Necesita 8 caracteres o más, con mayúscula, minúscula y número.',
+];
+$error = $errores[$_GET['error'] ?? ''] ?? null;
+
 $titulo = 'Nuevo usuario';
 $seccion = 'usuarios';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Nuevo usuario</h1>
         </div>
 
         <div class="marco">
+            <?php if ($error) : ?>
+                <p class="error" role="alert"><?= e($error) ?></p>
+            <?php endif; ?>
             <form action="../CRUD/insertar_usuarios.php" method="POST">
                 <?= campo_token() ?>
                 <div class="row">
@@ -33,10 +42,13 @@ require '../Views/Administrador/partes/encabezado.php';
                     </div>
                     <!-- Columna derecha -->
                     <div class="col-12 col-md-6">
-                        <div class="mb-4 col-12 position-relative">
-                            <label for="Contraseña" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control" name="contraseña" id="Contraseña" placeholder="Contraseña" required>
-                            <i class="fa fa-eye-slash password-toggle" id="togglePassword"></i>
+                        <div class="mb-4 col-12">
+                            <label for="clave" class="form-label">Contraseña</label>
+                            <div class="con-boton">
+                                <input type="password" class="form-control" name="contraseña" id="clave" autocomplete="new-password" required>
+                                <button type="button" data-ver="clave" aria-pressed="false">Ver</button>
+                            </div>
+                            <div class="form-text">8 caracteres o más, con mayúscula, minúscula y número.</div>
                         </div>
                         <div class="mb-4 col-12">
                             <label for="Rol" class="form-label">Rol</label>
@@ -74,28 +86,4 @@ require '../Views/Administrador/partes/encabezado.php';
         </div>
     </main>
 
-<?php ob_start(); ?>
-    <script src="../Js/eye.js"></script>
-    <script>
-        <?php
-        if (isset($_GET['error']) && $_GET['error'] === "existente") {
-        ?>
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'Este correo ya pertenece a una cuenta.',
-            });
-        <?php
-        }
-        ?>
-    </script>
-    <script>
-        <?php if (isset($_GET['error']) && $_GET['error'] === "contraseña_invalida") { ?>
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'La contraseña debe tener al menos 8 caracteres y contener al menos una letra mayúscula, una letra minúscula y un número.',
-            });
-        <?php } ?>
-    </script>
-<?php $scripts = ob_get_clean(); require '../Views/Administrador/partes/pie.php'; ?>
+<?php $scripts = '<script src="' . ruta('Js/clave.js') . '"></script>'; require '../Views/Administrador/partes/pie.php'; ?>

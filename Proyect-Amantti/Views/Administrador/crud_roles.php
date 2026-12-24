@@ -7,7 +7,7 @@ $seccion = 'roles';
 require 'partes/encabezado.php';
 ?>
 
-    <main class="pagina container-xxl">
+    <main class="pagina">
         <div class="titulo">
             <h1>Roles</h1>
         </div>

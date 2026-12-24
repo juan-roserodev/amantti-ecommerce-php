@@ -30,22 +30,23 @@ SET time_zone = "+00:00";
 CREATE TABLE `categorias` (
   `id` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
-  `estado` int(11) DEFAULT NULL
+  `estado` int(11) NOT NULL,
+  `color` char(7) NOT NULL DEFAULT '#7c4df0' COMMENT 'Tono con el que se pinta la categoría en la tienda'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `categorias`
 --
 
-INSERT INTO `categorias` (`id`, `nombre`, `estado`) VALUES
-(1, 'Labiales', 1),
-(2, 'Bases', 1),
-(3, 'Deliniadores', 1),
-(4, 'Correctores', 1),
-(5, 'Polvos', 1),
-(6, 'Pestañinas', 1),
-(7, 'Rubores', 1),
-(8, 'Paletas', 1);
+INSERT INTO `categorias` (`id`, `nombre`, `estado`, `color`) VALUES
+(1, 'Labiales', 1, '#d6173c'),
+(2, 'Bases', 1, '#b87445'),
+(3, 'Delineadores', 1, '#3f6bff'),
+(4, 'Correctores', 1, '#8cddb8'),
+(5, 'Polvos', 1, '#ffd24a'),
+(6, 'Pestañinas', 1, '#7c4df0'),
+(7, 'Rubores', 1, '#ff86b3'),
+(8, 'Paletas', 1, '#f26b2e');
 
 -- --------------------------------------------------------
 
@@ -61,6 +62,23 @@ CREATE TABLE `detalle_facturas` (
   `precio` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `detalle_facturas`
+--
+
+INSERT INTO `detalle_facturas` (`id`, `factura_id`, `producto_id`, `cantidad`, `precio`) VALUES
+(1, 1, 2, 2, 10000.00),
+(2, 1, 14, 1, 25000.00),
+(3, 2, 1, 1, 50000.00),
+(4, 2, 12, 1, 60000.00),
+(5, 2, 6, 2, 10000.00),
+(6, 3, 15, 1, 25000.00),
+(7, 3, 9, 1, 30000.00),
+(8, 4, 5, 1, 20000.00),
+(9, 4, 7, 1, 17000.00),
+(10, 4, 11, 2, 15000.00),
+(11, 5, 3, 1, 150000.00);
+
 -- --------------------------------------------------------
 
 --
@@ -69,11 +87,23 @@ CREATE TABLE `detalle_facturas` (
 
 CREATE TABLE `factura` (
   `id` int(11) NOT NULL,
-  `fecha` date NOT NULL,
+  `fecha` datetime NOT NULL,
   `usuario_id` int(11) DEFAULT NULL,
   `total` decimal(10,2) NOT NULL,
-  `estado` int(11) DEFAULT NULL
+  `estado` int(11) DEFAULT NULL,
+  `metodo_pago` varchar(30) NOT NULL DEFAULT 'Pago contra entrega'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `factura`
+--
+
+INSERT INTO `factura` (`id`, `fecha`, `usuario_id`, `total`, `estado`, `metodo_pago`) VALUES
+(1, '2026-12-18 10:42:00', 2, 45000.00, 4, 'Pago contra entrega'),
+(2, '2026-12-19 16:05:00', 3, 130000.00, 4, 'PSE'),
+(3, '2026-12-21 09:20:00', 2, 55000.00, 4, 'PSE'),
+(4, '2026-12-22 19:33:00', 3, 67000.00, 4, 'Pago contra entrega'),
+(5, '2026-12-23 12:10:00', 2, 150000.00, 4, 'Pago contra entrega');
 
 -- --------------------------------------------------------
 
@@ -119,22 +149,22 @@ CREATE TABLE `productos` (
 --
 
 INSERT INTO `productos` (`id`, `nombre`, `descripcion`, `precio`, `imagen`, `cantidad`, `categoria`, `proveedor`, `estado`) VALUES
-(1, 'Labial de MAYBELLIN', 'El labial MAYBELLIN proporciona un tono natural y uniforme con textura suave y cremosa para una experiencia increíble.', 50000, '../Img/LABIAL_DE_MAYBELLIN.png', 10, 1, 1, 1),
-(2, 'Labial de TRENDY ', 'El labial TRENDY tiene una textura ultra suave y cremosa que se difumina perfectamente sobre cualquier tipo de labios lo que lo convierte en un producto sumamente bueno en calidad precio.', 10000, '../Img/LABIAL_DE_TRENDY.png', 10, 1, 1, 1),
-(3, 'Base CHANEL', 'La base CHANEL proporciona un tono natural y uniforme, sin lucir artificial con una ultra textura suave y muy cremosa.', 150000, '../Img/BASE_CHANEL.png', 5, 2, 6, 1),
-(4, 'BASE DE TLM', 'La BASE TLM ofrece una cobertura completa y uniforme para ocultar imperfecciones y lograr un acabado perfecto gracias a su alta calidad.', 95000, '../Img/BASE_DE_TLM.png', 10, 2, 6, 1),
-(5, 'DELINEADOR DE TRENDY', ' Ofrece varios beneficios, como su versatilidad para lograr diferentes estilos de maquillaje, incluyendo looks clásicos y elegantes. ', 20000, '../Img/DELINEADOR_DE_TRENDY.png', 30, 3, 7, 1),
-(6, 'DELINEADOR DE SAMY', 'El delineador de Samy permite crear líneas precisas y definidas, lo que ayuda a realzar la forma de los ojos dándole un mayor impacto a tu mirada.', 10000, '../Img/DELINEADOR_DE_SAMY.png', 40, 3, 7, 1),
-(7, 'CORRECTOR RUBY ROSE', 'El corrector de Ruby Rose ofrece una cobertura perfecta para imperfecciones en la cara, ojeras, manchas y cicatrices.', 17000, '../Img/CORRECTOR_RUBY_ROSE.png', 25, 4, 4, 1),
-(8, 'CORECTOR DE MAYBELLINE', 'El corrector de Maybelline ofrece varios beneficios, como: Cobertura perfecta de imperfecciones, ojeras y cicatrices de manera natural.', 42500, 'CORRECTOR_DE_MAYBELLINE.png', 15, 4, 4, 1),
-(9, 'POLVOS SUELTOS DE RUBY ROSE', 'Los polvos sueltos de Ruby Rose ofrecen varios beneficios, como: Controlar el brillo, Fijar el maquillaje, Suavizar la piel y Proteger la piel.', 30000, '../Img/POLVOS_SUELTOS_DE_RUBY_ROSE.png', 10, 5, 5, 1),
-(10, 'POLVOS SUELTOS DE TRENDY', 'Ayuda a controlar el brillo y la apariencia grasosa en la piel y disimula las imperfecciones menores como cicatrices o manchas.', 20000, '../Img/POLVOS_SUELTOS_DE_TRENDY.png', 40, 5, 5, 1),
-(11, 'PESTAÑINA DE TRENDY', 'Volumen inmediato: Gracias a sus microfibras miniatura, logra un volumen inmediato y notable en las pestañas.', 15000, '../Img/PESTAÑINA_DE_TRENDY.png', 50, 6, 3, 1),
-(12, 'PESTAÑINA DE MAYBELLINE', 'Volumen extremo: Logra un volumen extremo y notable en las pestañas y su fórmula es ligera y no pesada, lo que hace que sea cómoda de llevar.', 60000, '../Img/PESTAÑINA_DE_MAYBELLINE.png', 10, 6, 3, 1),
-(13, 'RUBOR DE MAYBELLINE', 'Proporciona un color natural y saludable a las mejillas el cual es duradero y resistente al agua, lo que hace que dure todo el día sin desvanecerse.', 30000, 'RUBOR_DE_MAYBELLINE.png', 15, 7, 2, 1),
-(14, 'RUBOR DE TRENDY', 'Da un toque de color natural y saludable a las mejillas el cual ayuda a definir los pómulos y a dar profundidad al rostro.', 25000, '../Img/RUBOR_DE_TRENDY.png', 35, 7, 2, 1),
-(15, 'Paleta Nude de Huda Beauty', 'Incluye 18 tonos en una variedad de acabados: mates, metálicos y con brillo. Los colores son mayormente neutros y rosados, ideales para looks suaves y elegantes.', 25000, '../Img/Paleta Nude de Huda Beauty.png', 10, 8, 8, 1),
-(16, 'Paleta Gorgeous Me Eye Shadow Tray', 'Paleta de sombras de ojos conocida por su amplia gama de colores, ideal para crear looks versátiles. Ofrece una combinación de tonos neutros, cálidos y vibrantes, con acabados mate, satinado y brillante.', 40000, '../Img/Paleta Gorgeous Me Eye Shadow Tray.png', 20, 8, 8, 1);
+(1, 'Labial Maybelline', 'Tono natural y parejo, con textura cremosa.', 50000, 'labial-maybelline.webp', 10, 1, 1, 1),
+(2, 'Labial Trendy', 'Textura ultrasuave que se difumina con el dedo.', 10000, 'labial-trendy.webp', 10, 1, 1, 1),
+(3, 'Base Chanel', 'Tono natural y uniforme, sin efecto de máscara.', 150000, 'base-chanel.webp', 5, 2, 6, 1),
+(4, 'Base TLM', 'Cobertura completa para ocultar imperfecciones.', 95000, 'base-tlm.webp', 10, 2, 6, 1),
+(5, 'Delineador Trendy', 'Marcador con sello para hacer la cola del delineado.', 20000, 'delineador-trendy.webp', 30, 3, 7, 1),
+(6, 'Delineador Samy', 'Líneas precisas que realzan la forma del ojo.', 10000, 'delineador-samy.webp', 40, 3, 7, 1),
+(7, 'Corrector Ruby Rose', 'Cubre ojeras, manchas y cicatrices.', 17000, 'corrector-ruby-rose.webp', 25, 4, 4, 1),
+(8, 'Corrector Maybelline', 'Cubre ojeras e imperfecciones sin que se note.', 42500, 'corrector-maybelline.webp', 15, 4, 4, 1),
+(9, 'Polvos sueltos Ruby Rose', 'Controlan el brillo, fijan el maquillaje y suavizan la piel.', 30000, 'polvos-ruby-rose.webp', 10, 5, 5, 1),
+(10, 'Polvos compactos Trendy', 'Quitan el brillo y disimulan marcas leves.', 20000, 'polvos-trendy.webp', 40, 5, 5, 1),
+(11, 'Pestañina Trendy', 'Microfibras que dan volumen desde la primera pasada.', 15000, 'pestanina-trendy.webp', 50, 6, 3, 1),
+(12, 'Pestañina Maybelline', 'Mucho volumen con una fórmula ligera.', 60000, 'pestanina-maybelline.webp', 10, 6, 3, 1),
+(13, 'Rubor Maybelline', 'Color natural que dura todo el día.', 30000, 'rubor-maybelline.webp', 15, 7, 2, 1),
+(14, 'Rubor Trendy', 'Un toque de color que define los pómulos.', 25000, 'rubor-trendy.webp', 35, 7, 2, 1),
+(15, 'Paleta Nude Huda Beauty', '18 tonos neutros y rosados: mates, metálicos y con brillo.', 25000, 'paleta-huda.webp', 10, 8, 8, 1),
+(16, 'Paleta Gorgeous Me', 'Tonos neutros, cálidos y vibrantes, en mate, satinado y brillante.', 40000, 'paleta-gorgeous-me.webp', 20, 8, 8, 1);
 
 -- --------------------------------------------------------
 
@@ -285,13 +315,13 @@ ALTER TABLE `categorias`
 -- AUTO_INCREMENT de la tabla `detalle_facturas`
 --
 ALTER TABLE `detalle_facturas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `factura`
 --
 ALTER TABLE `factura`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `parametros`
@@ -331,6 +361,7 @@ ALTER TABLE `usuarios`
 -- Filtros para la tabla `detalle_facturas`
 --
 ALTER TABLE `detalle_facturas`
+  ADD CONSTRAINT `detalle_facturas_ibfk_1` FOREIGN KEY (`factura_id`) REFERENCES `factura` (`id`),
   ADD CONSTRAINT `detalle_facturas_ibfk_2` FOREIGN KEY (`producto_id`) REFERENCES `productos` (`id`);
 
 --

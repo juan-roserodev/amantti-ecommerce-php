@@ -1,0 +1,1089 @@
+/*
+  Tienda Amantti.
+  La idea: la portada es una paleta de sombras abierta. Cada categoría tiene un tono (se elige
+  en el panel y llega en la variable --tono) y ese tono pinta su godet, su franja y la bolsa.
+*/
+
+@font-face {
+    font-family: "Shrikhand";
+    src: url("../Fuentes/shrikhand.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("../Fuentes/hanken-grotesk.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --estuche: #131016;
+    --borde: #3b3441;
+    --espejo: #ece8f3;
+    --blanco: #ffffff;
+    --rojo: #d6173c;
+    --rojo-hondo: #ab0e2d;
+
+    --letrero: "Shrikhand", Georgia, serif;
+    --texto: "Hanken Grotesk", system-ui, sans-serif;
+    --margen: clamp(16px, 3.6vw, 56px);
+
+    /* Grano fino del polvo compacto */
+    --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+}
+
+body {
+    margin: 0;
+    background: var(--estuche);
+    color: var(--blanco);
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blanco);
+    outline-offset: 3px;
+}
+
+h1,
+h2 {
+    font-family: var(--letrero);
+    font-weight: 400;
+    line-height: 0.95;
+    text-wrap: balance;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.saltar {
+    position: fixed;
+    z-index: 20;
+    top: 8px;
+    left: 8px;
+    padding: 10px 16px;
+    background: var(--blanco);
+    color: var(--estuche);
+    transform: translateY(-200%);
+}
+
+.saltar:focus {
+    transform: none;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+    display: inline-grid;
+    place-items: center;
+    min-height: 48px;
+    padding: 8px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--estuche);
+    color: var(--blanco);
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+    background: #37303f;
+}
+
+.boton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.boton--claro {
+    background: var(--blanco);
+    color: var(--estuche);
+}
+
+.boton--claro:hover:not(:disabled) {
+    background: #d9d3e3;
+}
+
+.boton--rojo {
+    background: var(--rojo);
+}
+
+.boton--rojo:hover:not(:disabled) {
+    background: var(--rojo-hondo);
+}
+
+/* ---------- Barra ---------- */
+
+.barra {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2.4vw, 34px);
+    height: 64px;
+    padding: 0 var(--margen);
+    background: var(--estuche);
+}
+
+.barra a {
+    text-decoration: none;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    font-family: var(--letrero);
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.marca__mariposa {
+    width: 34px;
+    height: 36px;
+    fill: currentColor;
+}
+
+/* el dibujo original mide 123 x 128 */
+.marca__mariposa use {
+    transform: scale(0.276);
+}
+
+.barra__enlaces {
+    display: flex;
+    gap: clamp(14px, 2.2vw, 30px);
+}
+
+.barra__enlaces a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.barra__bolsa {
+    --tono: var(--blanco);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 4px 6px 4px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--borde);
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.barra__cuenta {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--tono);
+    color: var(--estuche);
+    transition: background-color 0.3s;
+}
+
+.barra__bolsa--entra .barra__cuenta {
+    animation: entra 0.35s ease-out;
+}
+
+@keyframes entra {
+    40% {
+        transform: scale(1.35);
+    }
+}
+
+/* Aviso de la copia de demostración (demo/exportar.php) */
+.demostracion {
+    padding: 8px var(--margen);
+    background: var(--espejo);
+    color: var(--estuche);
+    font-size: 1rem;
+}
+
+/* ---------- Portada: el estuche abierto ---------- */
+
+.estuche {
+    padding: 6px var(--margen) clamp(28px, 4vw, 52px);
+}
+
+.espejo {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    min-height: min(51vh, 520px);
+    border-radius: 34px 34px 10px 10px;
+    /* Los reflejos del espejo son cortes, no un degradado */
+    background: linear-gradient(
+        112deg,
+        #f8f6fb 0 30%,
+        #e2dcec 30.2% 41%,
+        #f1edf6 41.2% 46%,
+        #e2dcec 46.2% 72%,
+        #f8f6fb 72.2% 80%,
+        #e7e1f0 80.2%
+    );
+    color: var(--estuche);
+}
+
+.espejo__texto {
+    align-self: center;
+    padding: clamp(24px, 4vw, 60px) 0 clamp(24px, 4vw, 60px) clamp(22px, 4vw, 64px);
+}
+
+.espejo h1 {
+    font-size: clamp(2.9rem, 6.9vw, 7rem);
+    letter-spacing: -0.01em;
+}
+
+.espejo__texto p {
+    max-width: 24rem;
+    margin-top: 22px;
+    font-size: 1.1875rem;
+}
+
+.espejo__fotos {
+    position: relative;
+}
+
+.espejo__fotos img {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    filter: drop-shadow(0 18px 18px rgb(19 16 22 / 0.28));
+}
+
+.foto-paleta {
+    right: 7%;
+    top: 6%;
+    width: min(66%, 420px);
+}
+
+.foto-labial {
+    left: 1%;
+    bottom: -14px;
+    width: min(29%, 176px);
+    transform: rotate(-9deg);
+}
+
+.foto-polvos {
+    right: 1%;
+    bottom: -20px;
+    width: min(52%, 320px);
+}
+
+.godets {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: clamp(8px, 1.1vw, 18px);
+    margin-top: 18px;
+    padding-top: 22px;
+    border-top: 3px solid var(--borde); /* la bisagra */
+}
+
+.godet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    justify-items: center;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.godet__polvo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1.12;
+    border-radius: 14px;
+    background: radial-gradient(110% 85% at 28% 12%, rgb(255 255 255 / 0.3), transparent 60%), var(--grano), var(--tono);
+    background-blend-mode: normal, soft-light, normal;
+    /* el borde de lata y el polvo hundido */
+    box-shadow:
+        0 0 0 2px #6b6372,
+        inset 0 4px 9px rgb(0 0 0 / 0.42),
+        inset 0 -2px 3px rgb(255 255 255 / 0.22);
+    transition: transform 0.15s;
+}
+
+/* La mariposa va prensada en el polvo, como el sello de una sombra */
+.godet__sello {
+    width: 54%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 1.5px 0 rgb(255 255 255 / 0.38));
+}
+
+.godet__sello::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: rgb(0 0 0 / 0.2);
+    -webkit-mask: url("../Img/mariposa.svg") center / contain no-repeat;
+    mask: url("../Img/mariposa.svg") center / contain no-repeat;
+}
+
+.godet:hover .godet__polvo {
+    transform: translateY(-4px);
+}
+
+.godet:active .godet__polvo {
+    transform: scale(0.97);
+}
+
+.godet:focus-visible {
+    outline: none;
+}
+
+.godet:focus-visible .godet__polvo {
+    outline: 3px solid var(--blanco);
+    outline-offset: 4px;
+}
+
+/* ---------- Catálogo: una franja por categoría ---------- */
+
+.franja {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 24px clamp(24px, 4vw, 72px);
+    align-items: center;
+    padding: clamp(44px, 6vw, 88px) var(--margen);
+    background: var(--tono);
+    color: var(--sobre);
+}
+
+.franja :focus-visible {
+    outline-color: var(--sobre);
+}
+
+.franja__nombre {
+    font-size: clamp(3rem, 5.2vw, 6.4rem);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere; /* por si alguien crea una categoría con un nombre larguísimo */
+}
+
+.franja__productos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3.4vw, 56px);
+}
+
+.producto {
+    display: grid;
+    grid-template-rows: 270px 1fr;
+    gap: 22px;
+}
+
+.producto__foto {
+    align-self: end;
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    max-height: 270px;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 14px 12px rgb(19 16 22 / 0.26));
+}
+
+.producto__datos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.producto h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.producto__datos > p {
+    max-width: 30ch;
+    margin-top: 6px;
+}
+
+.producto .producto__precio {
+    margin: auto 0 0;
+    padding-top: 12px;
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.producto__precio small {
+    margin-left: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.producto .boton {
+    min-width: 132px;
+    margin-top: 12px;
+}
+
+/* ---------- Videos ---------- */
+
+.videos {
+    padding: clamp(56px, 8vw, 112px) var(--margen);
+}
+
+.videos h2 {
+    font-size: clamp(3rem, 6.6vw, 6.6rem);
+}
+
+.videos__texto p {
+    margin-top: 14px;
+}
+
+.videos__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+    margin-top: clamp(28px, 4vw, 52px);
+}
+
+.video {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.video video {
+    width: 100%;
+    aspect-ratio: 9 / 15;
+    border-radius: 20px;
+    background: #000;
+    object-fit: cover;
+}
+
+.video h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.video .boton {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+    display: grid;
+    gap: 8px;
+    padding: 36px var(--margen) 52px;
+    border-top: 3px solid var(--borde);
+}
+
+.pie p {
+    max-width: 44rem;
+}
+
+.pie__marca {
+    font-family: var(--letrero);
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+/* ---------- La bolsa ---------- */
+
+.bolsa {
+    display: none;
+    flex-direction: column;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--blanco);
+    color: var(--estuche);
+}
+
+.bolsa[open] {
+    display: flex;
+    animation: abrir-bolsa 0.24s ease-out;
+}
+
+@keyframes abrir-bolsa {
+    from {
+        transform: translateX(40px);
+        opacity: 0;
+    }
+}
+
+.bolsa::backdrop {
+    background: rgb(19 16 22 / 0.6);
+}
+
+.bolsa :focus-visible,
+.hoja :focus-visible {
+    outline-color: var(--rojo);
+}
+
+.bolsa__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px 14px;
+}
+
+.bolsa__cabeza h2 {
+    font-size: 2.25rem;
+}
+
+.bolsa__cerrar {
+    padding: 10px;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.bolsa__lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px;
+}
+
+.bolsa__vacia {
+    padding: 14px 0;
+}
+
+.bolsa__pie {
+    display: grid;
+    gap: 14px;
+    padding: 18px 24px 26px;
+    border-top: 1px solid #d9d3e3;
+}
+
+.bolsa__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.125rem;
+}
+
+.bolsa__total strong {
+    font-size: 1.625rem;
+}
+
+.renglon {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.renglon + .renglon {
+    border-top: 1px solid #d9d3e3;
+}
+
+.renglon__foto {
+    display: grid;
+    place-items: center;
+    height: 92px;
+    border-radius: 12px;
+}
+
+.renglon__foto img {
+    max-width: 74px;
+    max-height: 74px;
+}
+
+.renglon__datos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: center;
+    line-height: 1.25;
+}
+
+.renglon__datos strong {
+    grid-column: 1 / -1;
+    font-weight: 650;
+}
+
+.renglon__precio {
+    order: 2;
+    font-weight: 650;
+}
+
+.cantidad {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    border: 1.5px solid var(--estuche);
+    border-radius: 999px;
+}
+
+.cantidad button {
+    width: 40px;
+    height: 38px;
+    border: 0;
+    background: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cantidad button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.cantidad__valor {
+    min-width: 22px;
+    font-weight: 650;
+    text-align: center;
+}
+
+/* ---------- Hojas blancas: pedido, mis pedidos, entrar y registrarse ---------- */
+
+.hoja {
+    background: var(--blanco);
+    color: var(--estuche);
+}
+
+.hoja h1 {
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.pedido {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    min-height: 74vh;
+    padding: clamp(32px, 5vw, 72px) var(--margen) clamp(48px, 7vw, 96px);
+}
+
+.pedido__lista {
+    margin-top: 20px;
+}
+
+.pedido__resumen {
+    align-self: start;
+    display: grid;
+    gap: 18px;
+    padding: clamp(22px, 2.6vw, 34px);
+    border-radius: 20px;
+    background: var(--espejo);
+}
+
+.pagos legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+}
+
+.pagos label {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 0;
+    cursor: pointer;
+}
+
+.pagos input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--rojo);
+}
+
+.error {
+    padding: 12px 16px;
+    border-left: 4px solid var(--rojo);
+    background: #fde9ed;
+    color: var(--estuche);
+}
+
+.recibo {
+    padding: clamp(48px, 9vw, 130px) var(--margen);
+    min-height: 74vh;
+}
+
+.recibo p {
+    max-width: 34rem;
+    margin: 18px 0 26px;
+    font-size: 1.1875rem;
+}
+
+.recibo .boton + .boton {
+    margin-left: 8px;
+}
+
+.pedidos {
+    min-height: 74vh;
+    padding: clamp(32px, 5vw, 72px) var(--margen) clamp(48px, 7vw, 96px);
+}
+
+.pedidos__cuenta {
+    margin-top: 12px;
+}
+
+.pedidos__lista {
+    display: grid;
+    gap: 40px;
+    max-width: 860px;
+    margin-top: 32px;
+}
+
+.pedidos__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--estuche);
+}
+
+.pedidos__cabeza h2 {
+    font-family: var(--texto);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pedidos table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pedidos td {
+    padding: 10px 0;
+    border-bottom: 1px solid #d9d3e3;
+}
+
+.pedidos td:last-child {
+    text-align: right;
+}
+
+/* Entrar y registrarse: el estuche a un lado y el formulario al otro */
+.acceso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100dvh - 64px);
+}
+
+/* Los godets se reparten el alto que haya, sin salirse de la pantalla */
+.acceso__paleta {
+    position: sticky;
+    top: 64px;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 16px;
+    height: calc(100dvh - 64px);
+    padding: 24px clamp(24px, 5vw, 80px) 36px;
+    background: var(--estuche);
+}
+
+.acceso__paleta .godet,
+.acceso__paleta .godet__polvo {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.acceso__paleta .godet__sello {
+    width: auto;
+    height: 62%;
+}
+
+.acceso__formulario {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    padding: 40px clamp(20px, 6vw, 104px);
+}
+
+.acceso__formulario form {
+    display: grid;
+    gap: 18px;
+    max-width: 30rem;
+}
+
+.campo {
+    display: grid;
+    gap: 6px;
+}
+
+.campo label {
+    font-weight: 650;
+}
+
+.campo input {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border: 1.5px solid #756c80;
+    border-radius: 12px;
+    background: var(--blanco);
+}
+
+.campo input:focus {
+    outline: 3px solid var(--rojo);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+.campo small {
+    font-size: 0.9375rem;
+}
+
+.campo__clave {
+    position: relative;
+}
+
+.campo__clave input {
+    padding-right: 92px;
+}
+
+.campo__ver {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 50px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.bien {
+    padding: 12px 16px;
+    border-left: 4px solid #1f9d61;
+    background: #e4f7ec;
+}
+
+/* ---------- Pantallas medianas y celular ---------- */
+
+@media (max-width: 1000px) {
+    .godets {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .franja {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .videos__lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pedido {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .barra {
+        gap: 14px;
+    }
+
+    .marca {
+        font-size: 1.5rem;
+    }
+
+    .marca__mariposa {
+        display: none;
+    }
+
+    .barra__enlaces {
+        gap: 14px;
+    }
+
+    /* En el celular el menú solo deja lo que no está a un dedo de distancia */
+    .solo-ancho {
+        display: none;
+    }
+
+    .espejo {
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 24px 24px 8px 8px;
+    }
+
+    .espejo__texto {
+        padding: 28px 22px 0;
+    }
+
+    .espejo__texto p {
+        margin-top: 14px;
+        font-size: 1.0625rem;
+    }
+
+    .espejo__fotos {
+        height: 220px;
+    }
+
+    .foto-paleta {
+        top: 2%;
+        right: 8%;
+        width: 200px;
+    }
+
+    .foto-labial {
+        left: 9%;
+        bottom: -10px;
+        width: 92px;
+    }
+
+    .foto-polvos {
+        right: 4%;
+        bottom: -16px;
+        width: 158px;
+    }
+
+    .godet {
+        font-size: 0.875rem;
+        gap: 7px;
+    }
+
+    .franja__nombre {
+        font-size: clamp(2.4rem, 12.6vw, 5rem);
+    }
+
+    .franja__productos {
+        gap: 20px;
+    }
+
+    .producto {
+        grid-template-rows: 170px 1fr;
+        gap: 16px;
+    }
+
+    .producto__foto {
+        max-height: 170px;
+    }
+
+    .producto h3,
+    .producto .producto__precio {
+        font-size: 1.1875rem;
+    }
+
+    .producto__datos > p {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .producto__precio small {
+        display: block;
+        margin: 0;
+    }
+
+    .video h3 {
+        font-size: 1.0625rem;
+    }
+
+    .video .boton {
+        padding-inline: 16px;
+    }
+
+    .acceso {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acceso__paleta {
+        position: static;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+        height: 62px;
+        padding: 4px 16px 18px;
+    }
+
+    .acceso__paleta .godet__polvo {
+        border-radius: 7px;
+    }
+
+    .acceso__formulario {
+        align-content: start;
+        padding-block: 32px 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

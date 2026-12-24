@@ -1,120 +1,109 @@
-# Amantti · E-commerce de maquillaje en PHP y MySQL
+# Amantti, tienda de maquillaje en PHP y MySQL
 
-Tienda virtual de maquillaje con catálogo para clientes y un **panel administrativo** para gestionar productos, categorías, proveedores, usuarios y estados. La desarrollé **de forma individual** como uno de mis primeros proyectos. En diciembre de 2026 volví sobre ella con lo que aprendí en el trabajo: cerré el panel a quien no es administrador, unifiqué el código repetido y rehíce la interfaz del panel.
+Una tienda con catálogo, bolsa y pedidos, y un panel para administrarla. La portada es una paleta de sombras abierta: cada categoría es un tono, y ese tono la acompaña en el catálogo, en la bolsa y en el panel.
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=flat&logo=xampp&logoColor=white)
+**[Ver la demostración](https://juan-roserodev.github.io/amantti/)** (es la tienda sin servidor: se puede recorrer y armar la bolsa, pero el pedido no se guarda)
+
+[![Pruebas](https://github.com/juan-roserodev/amantti-ecommerce-php/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juan-roserodev/amantti-ecommerce-php/actions/workflows/pruebas.yml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green?style=flat)](LICENSE)
 
-![Panel de Amantti con la lista de productos](docs/panel.png)
+![Portada de la tienda: un estuche de maquillaje con ocho tonos, uno por categoría](docs/captura.png)
 
-<details>
-<summary>Ver la tienda</summary>
+La hice **solo**, como uno de mis primeros proyectos. En diciembre de 2026 volví sobre ella con lo que aprendí en el trabajo: cerré el panel a quien no es administrador, hice que los pedidos se guarden de verdad y rediseñé la tienda y el panel.
 
-![Vista principal de la tienda Amantti](docs/captura.png)
-
-</details>
-
-🎬 **Video de demostración:** [Video-Resultado-Final.mp4](Proyect-Amantti/Videos/Video-Resultado-Final.mp4)
-> Al ser una aplicación PHP con base de datos, no se puede publicar en GitHub Pages; se ejecuta en local con XAMPP (ver instalación).
-
----
-
-## 🎯 Problema que resuelve
-
-Una tienda pequeña de maquillaje necesita vender en línea y, al mismo tiempo, administrar su inventario sin depender de hojas de cálculo. Amantti centraliza en una sola aplicación el catálogo público, el registro de clientes y la gestión interna del negocio.
-
-## ✨ Características
-
-**Para clientes**
-- Catálogo de productos con imágenes, precios y filtrado por categorías.
-- Registro e inicio de sesión de usuarios.
-- Carrito de compras.
-
-**Para administradores**
-- Panel con CRUD de **productos** (incluida la carga de imágenes), **categorías**, **proveedores** y **usuarios**.
-- Gestión de **roles** (administrador / cliente) y **estados** (activo / inactivo).
-- Vistas de facturas y detalle de facturas.
-
-## 🛠️ Stack tecnológico
-
-| Capa | Tecnologías |
+| Catálogo | Panel |
 |---|---|
-| Frontend | HTML5, CSS3, Bootstrap, JavaScript, SweetAlert2 |
-| Backend | PHP (mysqli) |
-| Base de datos | MySQL / MariaDB, administrada con phpMyAdmin |
-| Entorno local | XAMPP (Apache + MySQL) |
+| ![Franjas de Delineadores y Correctores, cada una de su color](docs/catalogo.png) | ![Lista de productos del panel](docs/panel.png) |
 
-## 🗂️ Arquitectura del proyecto
+## Qué hace
+
+**La tienda**
+- Catálogo por categorías. El color de cada una se elige en el panel, y el texto se pone negro o blanco según cuál se lea mejor encima.
+- Bolsa que se abre desde cualquier página. En el navegador solo se guarda qué productos y cuántos; los precios siempre salen de la base de datos.
+- Pedidos con forma de pago, y una página donde cada cliente ve los suyos.
+- Registro e inicio de sesión.
+
+**El panel**
+- Al entrar muestra lo que necesita atención: qué se está acabando, los últimos pedidos y lo que más se vende.
+- Productos (con carga de imágenes), categorías, proveedores, usuarios, roles y estados.
+- Facturas y su detalle.
+
+## Cómo se guarda un pedido
+
+`crear_pedido()`, en `Suministros/pedidos.php`, hace todo dentro de una transacción:
+
+1. Aparta cada producto con `SELECT ... FOR UPDATE`, para que dos personas no compren la misma última unidad.
+2. Revisa que esté activo y que alcance, y calcula el total con los precios de la base de datos, no con los que diga el navegador.
+3. Guarda la factura y su detalle, y descuenta las existencias.
+
+Si un producto no alcanza, se deshace todo y el cliente ve cuál fue.
+
+## Con qué está hecho
+
+| Parte | Tecnologías |
+|---|---|
+| Tienda | HTML, CSS y JavaScript, sin librerías |
+| Panel | Bootstrap 5, DataTables y SweetAlert2 |
+| Servidor | PHP 8 con mysqli |
+| Base de datos | MySQL o MariaDB |
 
 ```
 amantti-ecommerce-php/
-├── index.php                 # Redirige a la tienda (Views/Cliente/index.php)
-├── amantti.sql               # Script de la base de datos con datos de ejemplo
+├── amantti.sql            la base de datos con datos de ejemplo
+├── demo/                  saca la copia que funciona sin servidor
+├── pruebas/               permisos del panel y pedidos
 └── Proyect-Amantti/
-    ├── Views/
-    │   ├── Cliente/          # Tienda: inicio, categorías, carrito
-    │   ├── Administrador/    # Panel administrativo; partes/ tiene el menú y el pie comunes
-    │   ├── login.php
-    │   └── register.php
-    ├── Formularios/          # Formularios de creación y edición
-    ├── CRUD/                 # Operaciones de inserción y edición
-    ├── Suministros/          # Conexión, login, registro, control de acceso y ayudas
-    ├── Css/  Js/  Img/  Videos/
+    ├── Views/Cliente/        tienda, pedido y mis pedidos; partes/ tiene lo común
+    ├── Views/Administrador/  el panel
+    ├── Formularios/          crear y editar
+    ├── CRUD/                 guardar lo de los formularios
+    ├── Suministros/          conexión, acceso, catálogo, pedidos y ayudas
+    └── Css/ Js/ Img/ Videos/ Fuentes/
 ```
 
-**Modelo de datos (resumen):** `usuarios` → `roles`, `productos` → `categorias` y `proveedores`, `facturas` → `detalle_facturas`; la tabla `parametros` define los estados (activo/inactivo) usados por las demás tablas mediante llaves foráneas.
+## Correrlo con XAMPP
 
-## 🚀 Instalación y uso local
-
-1. Instala [XAMPP](https://www.apachefriends.org/) e inicia **Apache** y **MySQL**.
-2. Clona el repositorio dentro de la carpeta `htdocs`:
+1. Inicia **Apache** y **MySQL** en [XAMPP](https://www.apachefriends.org/).
+2. Clona el repositorio dentro de `htdocs`:
    ```bash
    cd C:/xampp/htdocs
    git clone https://github.com/juan-roserodev/amantti-ecommerce-php.git
    ```
-3. Abre **phpMyAdmin** (`http://localhost/phpmyadmin`), crea una base de datos llamada `amantti` e importa el archivo `amantti.sql`.
-4. Si tu MySQL tiene otro usuario o contraseña, ajústalos en `Proyect-Amantti/Suministros/conexion.php`.
-5. Abre `http://localhost/amantti-ecommerce-php/` en el navegador.
+3. En phpMyAdmin (`http://localhost/phpmyadmin`) crea una base de datos llamada `amantti` e importa `amantti.sql`. Si ya la tenías de antes, bórrala y vuelve a importarla: cambiaron algunas columnas.
+4. Abre `http://localhost/amantti-ecommerce-php/`.
 
-**Usuarios de prueba** (datos ficticios incluidos en `amantti.sql`):
+Si tu MySQL tiene otro usuario o contraseña, se cambian en `Proyect-Amantti/Suministros/conexion.php` o con las variables `DB_HOST`, `DB_USUARIO`, `DB_CLAVE` y `DB_NOMBRE`.
+
+Cuentas de prueba, con datos inventados:
 
 | Rol | Correo | Contraseña |
 |---|---|---|
 | Administrador | `admin@amantti.com` | `Admin12345` |
 | Cliente | `cliente@amantti.com` | `Cliente12345` |
 
-## 🔒 Seguridad
+## Seguridad
 
 - **El panel es solo del administrador.** Cada página, formulario y operación incluye `Suministros/verificar_admin.php`, que revisa el rol en el servidor. Sin sesión lleva a iniciarla; con una cuenta de cliente responde 403.
-- **Token en los formularios (CSRF).** Lo que cambia datos llega por POST y debe traer el token de la sesión.
-- **Datos escapados (XSS).** Todo lo que sale de la base de datos pasa por `e()`, que usa `htmlspecialchars`.
+- **Token en los formularios (CSRF).** Lo que cambia datos en el panel y los pedidos llegan por POST con el token de la sesión.
+- **Datos escapados (XSS).** Lo que sale de la base de datos pasa por `e()`, que usa `htmlspecialchars`.
 - **Consultas preparadas** en todo lo que recibe datos del usuario.
-- **Contraseñas** con `password_hash` y `password_verify`, y un identificador de sesión nuevo al entrar.
+- **Contraseñas** con `password_hash`, un identificador de sesión nuevo al entrar y el mismo mensaje si falla el correo o la clave.
 - **Imágenes** revisadas por su contenido, no por su extensión, y guardadas con un nombre nuevo.
-- **La conexión** se lee de variables de entorno (`DB_HOST`, `DB_USUARIO`, `DB_CLAVE`, `DB_NOMBRE`); sin ellas usa los valores de XAMPP.
 
-### Pruebas
+## Pruebas
 
-`pruebas/permisos.php` abre las 18 páginas del panel sin sesión, con un cliente y con el administrador, e intenta cambiar datos sin el token. Con el proyecto corriendo:
+Con el proyecto corriendo y los datos recién importados:
 
 ```bash
 php pruebas/permisos.php http://localhost/amantti-ecommerce-php
+php pruebas/pedidos.php  http://localhost/amantti-ecommerce-php
 ```
 
-GitHub Actions las corre en cada cambio.
+La primera abre las 18 páginas del panel sin sesión, como cliente y como administrador. La segunda hace pedidos buenos y malos, y revisa en la base de datos el total, el detalle y las existencias. GitHub Actions corre las dos en cada cambio.
 
-## 📝 Créditos
+## Créditos
 
-Proyecto individual de mi autoría. Las imágenes de productos pertenecen a sus respectivas marcas y se usan solo como contenido de ejemplo, sin fines comerciales.
+Proyecto individual y de práctica: los pedidos no se cobran ni se envían. Las fotos de los productos son de sus marcas y se usan solo como ejemplo. Las fuentes Shrikhand y Hanken Grotesk tienen licencia SIL Open Font; están en `Fuentes/`.
 
-## 👤 Autor
-
-**Juan David Rosero Reyes** · Desarrollador web full stack
-
-[![Portafolio](https://img.shields.io/badge/Portafolio-juan--roserodev.github.io-0A66C2?style=flat&logo=githubpages&logoColor=white)](https://juan-roserodev.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-juan--roserodev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juan-roserodev)
-[![Email](https://img.shields.io/badge/Email-juan.rosero21%40hotmail.com-0078D4?style=flat&logo=microsoftoutlook&logoColor=white)](mailto:juan.rosero21@hotmail.com)
+**Juan David Rosero Reyes**, desarrollador web full stack en Cali.
+[Portafolio](https://juan-roserodev.github.io/) | [LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com)

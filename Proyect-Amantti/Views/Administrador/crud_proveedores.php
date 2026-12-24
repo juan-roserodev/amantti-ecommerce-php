@@ -12,7 +12,7 @@ $seccion = 'proveedores';
 require 'partes/encabezado.php';
 ?>
 
-    <main class="pagina container-xxl">
+    <main class="pagina">
         <div class="titulo">
             <h1>Proveedores</h1>
             <a class="boton" href="../../Formularios/create_proveedores.php">Nuevo proveedor</a>
@@ -51,8 +51,8 @@ require 'partes/encabezado.php';
                                                 <td><span class="estado <?= e($resultado['estado']) ?>"><?= e($resultado['estado']) ?></span></td>
                                                 <td>
                                 <div class="acciones">
-                                                        <a class="accion" href="../../Formularios/update_proveedores.php?id=<?= (int) $resultado['id'] ?>" aria-label="Editar <?= e($resultado['nombre']) ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
-                                                        <button type="button" class="accion desactivar <?= $resultado['estado'] === 'inactivo' ? 'inactivo' : '' ?>" data-id="<?= (int) $resultado['id'] ?>" data-nombre="<?= e($resultado['nombre']) ?>" aria-label="Desactivar <?= e($resultado['nombre']) ?>"><i class="fa-solid fa-ban" aria-hidden="true"></i></button>
+                                                        <a class="accion" href="../../Formularios/update_proveedores.php?id=<?= (int) $resultado['id'] ?>" aria-label="Editar <?= e($resultado['nombre']) ?>">Editar</a>
+                                                        <button type="button" class="accion desactivar <?= $resultado['estado'] === 'inactivo' ? 'inactivo' : '' ?>" data-id="<?= (int) $resultado['id'] ?>" data-nombre="<?= e($resultado['nombre']) ?>" aria-label="Desactivar <?= e($resultado['nombre']) ?>">Desactivar</button>
                                 </div>
                                                 </td>
                                             </tr>

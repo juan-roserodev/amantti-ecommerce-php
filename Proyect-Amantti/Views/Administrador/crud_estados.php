@@ -7,7 +7,7 @@ $seccion = 'estados';
 require 'partes/encabezado.php';
 ?>
 
-    <main class="pagina container-xxl">
+    <main class="pagina">
         <div class="titulo">
             <h1>Estados</h1>
         </div>
@@ -32,7 +32,7 @@ require 'partes/encabezado.php';
                             <td><?= e($resultado['valor']) ?></td>
                             <td>
                                 <div class="acciones">
-                                    <a class="accion" href="../../Formularios/update_parametros.php?id=<?= (int) $resultado['id'] ?>" aria-label="Editar <?= e($resultado['valor']) ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+                                    <a class="accion" href="../../Formularios/update_parametros.php?id=<?= (int) $resultado['id'] ?>" aria-label="Editar <?= e($resultado['valor']) ?>">Editar</a>
                                 </div>
                             </td>
                         </tr>

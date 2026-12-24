@@ -1,10 +1,12 @@
 // Lo que hacen todas las páginas del panel: la tabla, los avisos y desactivar un registro.
-const COLOR = { confirmButtonColor: '#7a3b52' };
+const COLOR = { confirmButtonColor: '#d6173c', cancelButtonColor: '#5c5466' };
 
 const tabla = document.getElementById('table_responsive');
 if (tabla) {
+    const [columna, sentido] = (tabla.dataset.orden || '').split(',');
     $(tabla).DataTable({
         responsive: true,
+        order: columna ? [[Number(columna), sentido]] : [], // sin orden propio, se respeta el de la consulta
         language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
     });
 }

@@ -7,7 +7,7 @@ $seccion = 'estados';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Editar estado</h1>
         </div>

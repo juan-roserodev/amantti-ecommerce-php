@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  permisos:
+  tienda:
     runs-on: ubuntu-latest
     services:
       mariadb:
@@ -30,8 +30,11 @@ jobs:
         run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
       - name: Cargar los datos de ejemplo
         run: mysql -h 127.0.0.1 -u root -p"$DB_CLAVE" amantti < amantti.sql
-      - name: Probar los permisos del panel
+      - name: Abrir la tienda
         run: |
           php -S 127.0.0.1:8000 > /dev/null 2>&1 &
           sleep 1
-          php pruebas/permisos.php http://127.0.0.1:8000
+      - name: Probar los permisos del panel
+        run: php pruebas/permisos.php http://127.0.0.1:8000
+      - name: Probar los pedidos
+        run: php pruebas/pedidos.php http://127.0.0.1:8000
