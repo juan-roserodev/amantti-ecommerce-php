@@ -1,6 +1,6 @@
 # Amantti · E-commerce de maquillaje en PHP y MySQL
 
-Tienda virtual de maquillaje con catálogo para clientes y un **panel administrativo** para gestionar productos, categorías, proveedores, usuarios y estados. La desarrollé **de forma individual** como uno de mis primeros proyectos. Esta es la versión 1; estoy preparando la versión 2 en Laravel 13 en este mismo repositorio.
+Tienda virtual de maquillaje con catálogo para clientes y un **panel administrativo** para gestionar productos, categorías, proveedores, usuarios y estados. La desarrollé **de forma individual** como uno de mis primeros proyectos. En diciembre de 2026 volví sobre ella con lo que aprendí en el trabajo: cerré el panel a quien no es administrador, unifiqué el código repetido y rehíce la interfaz del panel.
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
@@ -9,7 +9,14 @@ Tienda virtual de maquillaje con catálogo para clientes y un **panel administra
 ![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=flat&logo=xampp&logoColor=white)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green?style=flat)](LICENSE)
 
+![Panel de Amantti con la lista de productos](docs/panel.png)
+
+<details>
+<summary>Ver la tienda</summary>
+
 ![Vista principal de la tienda Amantti](docs/captura.png)
+
+</details>
 
 🎬 **Video de demostración:** [Video-Resultado-Final.mp4](Proyect-Amantti/Videos/Video-Resultado-Final.mp4)
 > Al ser una aplicación PHP con base de datos, no se puede publicar en GitHub Pages; se ejecuta en local con XAMPP (ver instalación).
@@ -50,13 +57,13 @@ amantti-ecommerce-php/
 └── Proyect-Amantti/
     ├── Views/
     │   ├── Cliente/          # Tienda: inicio, categorías, carrito
-    │   ├── Administrador/    # Panel administrativo (listados CRUD)
+    │   ├── Administrador/    # Panel administrativo; partes/ tiene el menú y el pie comunes
     │   ├── login.php
     │   └── register.php
     ├── Formularios/          # Formularios de creación y edición
     ├── CRUD/                 # Operaciones de inserción y edición
-    ├── Suministros/          # Conexión, login, registro, control de acceso
-    ├── Css/  Img/  Videos/
+    ├── Suministros/          # Conexión, login, registro, control de acceso y ayudas
+    ├── Css/  Js/  Img/  Videos/
 ```
 
 **Modelo de datos (resumen):** `usuarios` → `roles`, `productos` → `categorias` y `proveedores`, `facturas` → `detalle_facturas`; la tabla `parametros` define los estados (activo/inactivo) usados por las demás tablas mediante llaves foráneas.
@@ -80,16 +87,25 @@ amantti-ecommerce-php/
 | Administrador | `admin@amantti.com` | `Admin12345` |
 | Cliente | `cliente@amantti.com` | `Cliente12345` |
 
-## 🔒 Seguridad y buenas prácticas aplicadas
+## 🔒 Seguridad
 
-- **Consultas preparadas** (`prepare` / `bind_param`) en todas las operaciones que reciben datos del usuario, para prevenir inyección SQL.
-- **Contraseñas cifradas** con `password_hash` y verificadas con `password_verify`; política de contraseña mínima (8 caracteres, mayúsculas, minúsculas y números).
-- **Control de acceso:** las operaciones del panel exigen una sesión activa con rol de administrador (`Suministros/verificar_admin.php`).
-- **Sesiones:** el identificador de sesión se regenera al iniciar sesión para evitar la fijación de sesión.
-- **Carga de archivos:** solo se aceptan imágenes (`jpg`, `jpeg`, `png`, `webp`, `gif`).
-- **Datos de ejemplo anonimizados:** el script SQL no contiene información personal real.
+- **El panel es solo del administrador.** Cada página, formulario y operación incluye `Suministros/verificar_admin.php`, que revisa el rol en el servidor. Sin sesión lleva a iniciarla; con una cuenta de cliente responde 403.
+- **Token en los formularios (CSRF).** Lo que cambia datos llega por POST y debe traer el token de la sesión.
+- **Datos escapados (XSS).** Todo lo que sale de la base de datos pasa por `e()`, que usa `htmlspecialchars`.
+- **Consultas preparadas** en todo lo que recibe datos del usuario.
+- **Contraseñas** con `password_hash` y `password_verify`, y un identificador de sesión nuevo al entrar.
+- **Imágenes** revisadas por su contenido, no por su extensión, y guardadas con un nombre nuevo.
+- **La conexión** se lee de variables de entorno (`DB_HOST`, `DB_USUARIO`, `DB_CLAVE`, `DB_NOMBRE`); sin ellas usa los valores de XAMPP.
 
-**Mejoras pendientes:** tokens CSRF en los formularios, escape de salida (`htmlspecialchars`) en todas las vistas, validación del tipo MIME real de las imágenes y configuración de la conexión mediante variables de entorno.
+### Pruebas
+
+`pruebas/permisos.php` abre las 18 páginas del panel sin sesión, con un cliente y con el administrador, e intenta cambiar datos sin el token. Con el proyecto corriendo:
+
+```bash
+php pruebas/permisos.php http://localhost/amantti-ecommerce-php
+```
+
+GitHub Actions las corre en cada cambio.
 
 ## 📝 Créditos
 
@@ -100,5 +116,5 @@ Proyecto individual de mi autoría. Las imágenes de productos pertenecen a sus 
 **Juan David Rosero Reyes** · Desarrollador web full stack
 
 [![Portafolio](https://img.shields.io/badge/Portafolio-juan--roserodev.github.io-0A66C2?style=flat&logo=githubpages&logoColor=white)](https://juan-roserodev.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-david--reyes--dev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/david-reyes-dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-juan--roserodev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juan-roserodev)
 [![Email](https://img.shields.io/badge/Email-juan.rosero21%40hotmail.com-0078D4?style=flat&logo=microsoftoutlook&logoColor=white)](mailto:juan.rosero21@hotmail.com)
