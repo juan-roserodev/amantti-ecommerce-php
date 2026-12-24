@@ -7,7 +7,7 @@ $seccion = 'usuarios';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Editar usuario</h1>
         </div>

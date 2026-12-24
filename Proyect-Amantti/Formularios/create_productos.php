@@ -7,7 +7,7 @@ $seccion = 'productos';
 require '../Views/Administrador/partes/encabezado.php';
 ?>
 
-    <main class="pagina formulario container">
+    <main class="pagina formulario">
         <div class="titulo">
             <h1>Nuevo producto</h1>
         </div>
@@ -56,7 +56,7 @@ require '../Views/Administrador/partes/encabezado.php';
                                 <?php
                                 $sql = $conexion->query("SELECT * FROM proveedores");
                                 while ($resultado = $sql->fetch_assoc()) {
-                                    echo "<option value='" . $resultado['id'] . "'>" . $resultado['nombre'] . " - " . $resultado['producto'] . "</option>";
+                                    echo "<option value='" . (int) $resultado['id'] . "'>" . e($resultado['nombre']) . ' (' . e($resultado['producto']) . ")</option>";
                                 }
                                 ?>
                             </select>

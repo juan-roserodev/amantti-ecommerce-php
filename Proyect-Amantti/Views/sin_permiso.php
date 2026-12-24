@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sin permiso | Amantti</title>
-    <link rel="stylesheet" href="<?= ruta('Css/Styles_panel.css') ?>">
+    <link rel="stylesheet" href="<?= ruta('Css/panel.css') ?>">
 </head>
 
 <body class="aviso">

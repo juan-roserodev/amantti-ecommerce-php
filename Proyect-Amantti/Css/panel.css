@@ -1,0 +1,602 @@
+/*
+  Panel de Amantti. Misma identidad de la tienda: el estuche negro a un lado y, sobre
+  fondo claro, los productos encima del tono de su categoría (--tono).
+  Va después de Bootstrap y de DataTables, y ajusta lo que traen de fábrica.
+*/
+
+@font-face {
+    font-family: "Shrikhand";
+    src: url("../Fuentes/shrikhand.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("../Fuentes/hanken-grotesk.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --estuche: #131016;
+    --borde: #3b3441;
+    --linea: #ddd7e6;
+    --fondo: #f2eff7;
+    --rojo: #d6173c;
+    --rojo-hondo: #ab0e2d;
+    --letrero: "Shrikhand", Georgia, serif;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100dvh;
+    background: var(--fondo);
+    color: var(--estuche);
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    font-size: 1.0625rem;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: 2px;
+}
+
+/* ---------- Menú ---------- */
+
+.lado {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100dvh;
+    padding: 22px 14px;
+    background: var(--estuche);
+    color: #fff;
+}
+
+.lado :focus-visible {
+    outline-color: #fff;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 20px;
+    font-family: var(--letrero);
+    font-size: 1.75rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.marca__mariposa {
+    width: 34px;
+    height: 36px;
+    fill: currentColor;
+}
+
+.marca__mariposa use {
+    transform: scale(0.276);
+}
+
+.lado__abrir {
+    display: none;
+}
+
+.lado .navbar-collapse {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.lado__menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lado__menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* Un godet pequeño por sección */
+.lado__menu a::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--tono);
+    box-shadow: 0 0 0 1.5px #6b6372, inset 0 2px 3px rgb(0 0 0 / 0.35);
+}
+
+.lado__menu a:hover {
+    background: var(--borde);
+}
+
+.lado__menu a[aria-current] {
+    background: #fff;
+    color: var(--estuche);
+    font-weight: 650;
+}
+
+.lado__sesion {
+    display: grid;
+    gap: 6px;
+    padding: 16px 10px 0;
+    border-top: 2px solid var(--borde);
+}
+
+.lado__sesion span {
+    font-weight: 650;
+}
+
+/* ---------- Páginas ---------- */
+
+.pagina {
+    min-width: 0;
+    padding: clamp(24px, 3vw, 48px);
+}
+
+.titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 26px;
+}
+
+.titulo h1,
+.aviso h1 {
+    margin: 0;
+    font-family: var(--letrero);
+    font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.titulo p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 650;
+}
+
+.marco {
+    padding: clamp(16px, 1.8vw, 26px);
+    border-radius: 18px;
+    background: #fff;
+}
+
+.boton {
+    display: inline-grid;
+    place-items: center;
+    min-height: 46px;
+    padding: 8px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rojo);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.boton:hover {
+    background: var(--rojo-hondo);
+}
+
+.boton.claro {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--estuche);
+    color: var(--estuche);
+}
+
+.boton.claro:hover {
+    background: var(--estuche);
+    color: #fff;
+}
+
+/* ---------- Inicio ---------- */
+
+.inicio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.inicio h2 {
+    margin: 0 0 4px;
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.inicio p {
+    margin: 0 0 12px;
+}
+
+.reponer,
+.barras {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reponer a {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+}
+
+.reponer a:hover span:not(.foto) {
+    text-decoration: underline;
+}
+
+.reponer strong {
+    font-size: 1.375rem;
+}
+
+.lista {
+    width: 100%;
+    margin: 10px 0 14px;
+}
+
+.lista th,
+.lista td {
+    padding: 9px 0;
+    border-top: 1px solid var(--linea);
+    font-weight: 600;
+    vertical-align: top;
+}
+
+.lista small {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.lista td {
+    text-align: right;
+}
+
+.barras {
+    display: grid;
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.barras__barra {
+    display: block;
+    min-width: 34px;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--tono);
+    color: var(--sobre);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* ---------- Tablas ---------- */
+
+.foto {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: var(--tono);
+}
+
+.foto img {
+    max-width: 44px;
+    max-height: 44px;
+}
+
+.ficha {
+    display: inline-flex; /* en línea con la flecha que abre los detalles en el celular */
+    align-items: center;
+    gap: 14px;
+    max-width: calc(100% - 24px);
+    vertical-align: middle;
+}
+
+.ficha strong,
+.ficha small {
+    display: block;
+}
+
+.ficha small {
+    max-width: 38ch;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.muestra {
+    display: inline-block;
+    width: 30px;
+    height: 22px;
+    margin-right: 10px;
+    border-radius: 6px;
+    background: var(--tono);
+    vertical-align: -5px;
+}
+
+table.dataTable {
+    border-collapse: collapse !important;
+    margin: 14px 0 !important;
+}
+
+table.dataTable > thead > tr > th {
+    padding: 10px 26px 10px 10px;
+    border-bottom: 2px solid var(--estuche);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+table.dataTable > tbody > tr > td {
+    padding: 10px;
+    border-top: 1px solid var(--linea);
+    box-shadow: none !important;
+    background: none;
+    vertical-align: middle;
+}
+
+table.dataTable > tbody > tr:hover > td {
+    background: #f8f6fb;
+}
+
+.numero {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.estado::first-letter {
+    text-transform: uppercase;
+}
+
+.estado::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1f9d61;
+}
+
+/* El inactivo cambia de forma y no solo de color */
+.estado.inactivo::before {
+    background: none;
+    box-shadow: inset 0 0 0 2px #756c80;
+}
+
+.acciones {
+    display: flex;
+    gap: 14px;
+}
+
+.accion {
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+}
+
+.accion:hover {
+    color: var(--rojo);
+}
+
+.accion.inactivo {
+    opacity: 0.55;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    min-height: 42px;
+    padding: 6px 14px;
+    border: 1.5px solid #756c80;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    padding-right: 30px;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: 12px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border: 0 !important;
+    border-radius: 10px;
+    color: var(--estuche) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--linea) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--estuche) !important;
+    color: #fff !important;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario .marco {
+    max-width: 960px;
+}
+
+.form-label {
+    font-weight: 650;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border: 1.5px solid #756c80;
+    border-radius: 12px;
+    color: inherit;
+    font-size: 1.0625rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgb(214 23 60 / 0.25);
+}
+
+.form-control-color {
+    width: 96px;
+    padding: 6px;
+}
+
+.form-text {
+    color: inherit;
+    font-size: 0.9375rem;
+}
+
+.con-boton {
+    position: relative;
+}
+
+.con-boton button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.error {
+    padding: 12px 16px;
+    border-left: 4px solid var(--rojo);
+    background: #fde9ed;
+}
+
+/* ---------- Avisos ---------- */
+
+.swal2-popup {
+    border-radius: 20px !important;
+    font-family: inherit;
+}
+
+.swal2-title {
+    font-family: var(--letrero);
+    font-weight: 400 !important;
+}
+
+.swal2-styled {
+    border-radius: 999px !important;
+}
+
+body.aviso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    margin: 0;
+    padding: 24px;
+    background: var(--estuche);
+    color: #fff;
+}
+
+.aviso main {
+    max-width: 34rem;
+}
+
+/* ---------- Pantallas medianas y celular ---------- */
+
+@media (max-width: 1240px) {
+    .inicio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    body {
+        display: block;
+    }
+
+    .lado {
+        z-index: 5;
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        height: auto;
+        max-height: 100dvh;
+        padding: 10px 16px;
+        overflow-y: auto;
+    }
+
+    .marca {
+        padding: 0;
+        font-size: 1.5rem;
+    }
+
+    .lado__abrir {
+        display: block;
+        min-height: 42px;
+        padding: 4px 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--borde);
+        color: #fff;
+        font-weight: 650;
+    }
+
+    .lado .navbar-collapse {
+        flex: 1 0 100%;
+        padding: 14px 0 6px;
+    }
+
+    .lado__sesion {
+        margin-top: 12px;
+    }
+
+    .inicio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        text-align: left;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        margin-left: 6px;
+    }
+}
