@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once '../../Suministros/ayudas.php';
 ?>
 
 <!DOCTYPE html>
@@ -11,7 +11,7 @@ session_start();
     <!-- Título de la página que aparece en la pestaña del navegador -->
     <title>Listado de Productos</title>
     <!-- Enlace a Bootstrap CSS para estilos -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <!-- Enlace a Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Enlace a estilos CSS personalizados -->
@@ -25,7 +25,7 @@ session_start();
             <!-- Marca de la navegación con logo -->
             <a class="navbar-brand d-flex align-items-center" href="index.php">
                 <img src="../../Img/logo.jpeg" width="50" height="50" alt="Logo" class="me-2 rounded-circle">
-                <span class="text-white title-amantti">AMANTTI</span>
+                <span class="title-amantti">Amantti</span>
             </a>
 
             <!-- Botón para desplegar el menú en pantallas pequeñas -->
@@ -39,13 +39,13 @@ session_start();
                     <!-- Enlace a la página de categorías -->
                     <li class="nav-item">
                         <a class="nav-link" href="categorias.php">
-                            <i class="fa-solid fa-bag-shopping fa-xl text-white"> Productos</i>
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Productos
                         </a>
                     </li>
                     <!-- Enlace al carrito de compras -->
                     <li class="nav-item">
                         <a class="nav-link" href="carrito.php">
-                            <i class="fa-solid fa-cart-shopping fa-xl text-white"> Carrito de compras</i>
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Carrito de compras
                         </a>
                     </li>
 
@@ -55,10 +55,10 @@ session_start();
                         // Comprobar si el usuario está logueado
                         if (isset($_SESSION['id_usuario'])) {
                             // Opción para cerrar sesión
-                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger w-100">Cerrar Sesión</button></a>';
+                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger w-100">Cerrar sesión</button></a>';
                         } else {
                             // Opción para iniciar sesión
-                            echo '<a class="nav-link" href="../login.php"><button type="button" class="btn btn-success w-100">Iniciar Sesión</button></a>';
+                            echo '<a class="nav-link" href="../login.php"><button type="button" class="btn btn-success w-100">Iniciar sesión</button></a>';
                         }
                         ?>
                     </li>
@@ -89,12 +89,12 @@ session_start();
                             <div class="col-md-3 mb-5">
                                 <!-- Tarjeta que contiene el producto -->
                                 <div class="card card-container">
-                                    <img src="../../Img/<?php echo $producto['imagen']; ?>" class="card-img-top product-image" alt="<?php echo $producto['nombre']; ?>">
+                                    <img src="../../Img/<?= e($producto['imagen']) ?>" class="card-img-top product-image" alt="<?= e($producto['nombre']) ?>">
                                     <div class="card-body">
-                                        <h5 class="card-title product-title"><?php echo $producto['nombre']; ?></h5>
-                                        <p class="card-text product-info"><?php echo $producto['descripcion']; ?></p>
+                                        <h5 class="card-title product-title"><?= e($producto['nombre']) ?></h5>
+                                        <p class="card-text product-info"><?= e($producto['descripcion']) ?></p>
                                         <p class="card-text product-info">$<?php echo number_format($producto['precio'], 0, ',', '.'); ?></p>
-                                        <button onclick="<?php echo isset($_SESSION['id_usuario']) ? "agregarAlCarrito('" . $producto['nombre'] . "', " . $producto['precio'] . ", '" . $producto['imagen'] . "', '" . $producto['descripcion'] . "', " . $producto['cantidad'] . ", " . $producto['id'] . ");" : "window.location.href='../login.php'"; ?>" class="btn btn-primary">
+                                        <button onclick="<?= e(accion_agregar($producto)) ?>" class="btn btn-primary">
                                             <i class="fas fa-shopping-cart"></i> Agregar al Carrito
                                         </button>
                                     </div>
@@ -159,7 +159,7 @@ session_start();
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.all.min.js"></script>
     <!-- App JS -->

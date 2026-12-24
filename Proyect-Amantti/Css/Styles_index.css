@@ -8,7 +8,7 @@
 }
 
 body {
-    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+    background: #fcf5f4;
     font-family: "Oswald", sans-serif;
     min-height: 100vh;
 }
@@ -20,7 +20,8 @@ section {
 
 /* Navegación */
 #navegacion {
-    background-color: #aed6f1;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ead9de;
     position: fixed;
     top: 0;
     width: 100%;
@@ -28,22 +29,21 @@ section {
 }
 
 .title-amantti {
-    font-size: 2rem;
-    text-shadow:
-        -1px -1px 0 #000,
-        1px -1px 0 #000,
-        -1px 1px 0 #000,
-        1px 1px 0 #000;
+    color: #2b1a21;
+    font-size: 1.75rem;
 }
 
 .navbar-nav {
     display: flex;
-    font-size: 11px;
-    text-shadow:
-        -1px -1px 0 #000,
-        1px -1px 0 #000,
-        -1px 1px 0 #000,
-        1px 1px 0 #000;
+    font-size: 1.05rem;
+}
+
+.navbar-nav .nav-link {
+    color: #5a2639;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #2b1a21;
 }
 
 /* Carrusel */
@@ -60,7 +60,7 @@ section {
 
 /* Sección de productos generales */
 .card {
-    box-shadow: 10px 8px 8px 10px rgba(12, 8, 8, 0.8);
+    border: 1px solid #ead9de;
     padding: 5px;
     transition: transform 0.3s;
 }
@@ -118,7 +118,7 @@ section {
 
 /* Card final video*/
 .card-final {
-    box-shadow: 10px 8px 8px 10px rgba(12, 8, 8, 0.8);
+    border: 1px solid #ead9de;
     margin: auto;
     max-width: 700px;
     padding: 5px;
@@ -132,7 +132,7 @@ section {
 
 /* Sección de enfoque estratégico */
 .enfoque-estrategico .card {
-    box-shadow: 10px 8px 8px 10px rgba(12, 8, 8, 0.8);
+    border: 1px solid #ead9de;
     display: flex;
     flex-direction: column;
     height: 100%;

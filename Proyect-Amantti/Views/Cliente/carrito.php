@@ -6,7 +6,7 @@ if (!isset($_SESSION['id_usuario'])) {
 }
 ?>
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -14,7 +14,7 @@ if (!isset($_SESSION['id_usuario'])) {
     <!-- Título de la página que aparece en la pestaña del navegador -->
     <title>Carrito de compras</title>
     <!-- Enlace a Bootstrap CSS para estilos -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <!-- Enlace a Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Enlace a estilos CSS personalizados -->
@@ -28,7 +28,7 @@ if (!isset($_SESSION['id_usuario'])) {
             <!-- Marca de la navegación con logo -->
             <a class="navbar-brand d-flex align-items-center p-2" href="index.php">
                 <img src="../../Img/logo.jpeg" width="50" height="50" alt="Logo" class="me-2 rounded-circle">
-                <span class="text-white title-amantti">AMANTTI</span>
+                <span class="title-amantti">Amantti</span>
             </a>
 
             <!-- Botón para desplegar el menú en pantallas pequeñas -->
@@ -42,13 +42,13 @@ if (!isset($_SESSION['id_usuario'])) {
                     <!-- Enlace a la página de categorías -->
                     <li class="nav-item">
                         <a class="nav-link" href="categorias.php">
-                            <i class="fa-solid fa-bag-shopping fa-xl text-white"> Productos</i>
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Productos
                         </a>
                     </li>
                     <!-- Enlace al carrito de compras -->
                     <li class="nav-item">
                         <a class="nav-link" href="carrito.php">
-                            <i class="fa-solid fa-cart-shopping fa-xl text-white"> Carrito de compras</i>
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Carrito de compras
                         </a>
                     </li>
 
@@ -58,7 +58,7 @@ if (!isset($_SESSION['id_usuario'])) {
                         // Comprobar si el usuario está logueado
                         if (isset($_SESSION['id_usuario'])) {
                             // Opción para cerrar sesión
-                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger">Cerrar Sesión</button></a>';
+                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger">Cerrar sesión</button></a>';
                         }
                         ?>
                     </li>
@@ -173,7 +173,7 @@ if (!isset($_SESSION['id_usuario'])) {
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.all.min.js"></script>
     <!-- Carrito JS -->

@@ -1,9 +1,9 @@
 <?php
-session_start();
+require_once '../../Suministros/ayudas.php';
 ?>
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8">
@@ -25,7 +25,7 @@ session_start();
             <!-- Marca de la navegación que incluye el logo y el nombre -->
             <a class="navbar-brand d-flex align-items-center" href="index.php">
                 <img src="../../Img/logo.jpeg" width="50" height="50" alt="Logo" class="me-2 rounded-circle"> <!-- Logo de la marca -->
-                <span class="text-white title-amantti">AMANTTI</span>
+                <span class="title-amantti">Amantti</span>
             </a>
             <!-- Botón para togglear el menú en pantallas pequeñas -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,40 +37,40 @@ session_start();
                     <!-- Enlace a la sección de productos destacados -->
                     <li class="nav-item active">
                         <a class="nav-link" href="#productos-destacados">
-                            <i class="fa-solid fa-bag-shopping fa-xl text-white"> Productos destacados</i>
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Productos destacados
                         </a>
                     </li>
                     <!-- Enlace a la sección de tips -->
                     <li class="nav-item active">
                         <a class="nav-link" href="#tips">
-                            <i class="fa-solid fa-wand-magic-sparkles fa-xl text-white"> Tips</i>
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Tips
                         </a>
                     </li>
                     <!-- Enlace a la sección de enfoque estratégico -->
                     <li class="nav-item active">
                         <a class="nav-link" href="#enfoque">
-                            <i class="fa-solid fa-book fa-xl text-white"> Enfoque estratEgico</i>
+                            <i class="fa-solid fa-book" aria-hidden="true"></i> Enfoque estratégico
                         </a>
                     </li>
                     <!-- Enlace a la página de productos -->
                     <li class="nav-item active">
                         <a class="nav-link" href="categorias.php">
-                            <i class="fa-solid fa-shop fa-xl text-white"> Productos</i>
+                            <i class="fa-solid fa-shop" aria-hidden="true"></i> Productos
                         </a>
                     </li>
                     <!-- Enlace al carrito de compras, redirige según el estado de la sesión del usuario -->
                     <li class="nav-item">
                         <a class="nav-link" href="<?php echo isset($_SESSION['id_usuario']) ? 'carrito.php' : '../login.php'; ?>">
-                            <i class="fa-solid fa-cart-shopping fa-xl text-white"> Carrito</i>
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Carrito
                         </a>
                     </li>
                     <!-- Enlace para iniciar o cerrar sesión según el estado de la sesión del usuario -->
                     <li class="nav-item">
                         <?php
                         if (isset($_SESSION['id_usuario'])) { // Si el usuario está logueado
-                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger">Cerrar Sesión</button></a>';
+                            echo '<a class="nav-link" href="../../Suministros/logout.php"><button type="button" class="btn btn-danger">Cerrar sesión</button></a>';
                         } else { // Si no está logueado
-                            echo '<a class="nav-link" href="../login.php"><button type="button" class="btn btn-success">Iniciar Sesión</button></a>';
+                            echo '<a class="nav-link" href="../login.php"><button type="button" class="btn btn-success">Iniciar sesión</button></a>';
                         }
                         ?>
                     </li>
@@ -149,12 +149,12 @@ session_start();
                             <!-- Contenedor para cada producto -->
                             <div class="col-md-4 mb-5 d-flex">
                                 <div class="card card-container">
-                                    <img src="../../Img/<?php echo $producto['imagen']; ?>" class="card-img-top product-image" alt="<?php echo $producto['nombre']; ?>">
+                                    <img src="../../Img/<?= e($producto['imagen']) ?>" class="card-img-top product-image" alt="<?= e($producto['nombre']) ?>">
                                     <div class="card-body text-center">
-                                        <h5 class="card-title product-title"><?php echo $producto['nombre']; ?></h5>
-                                        <p class="card-text product-info"><?php echo $producto['descripcion']; ?></p>
+                                        <h5 class="card-title product-title"><?= e($producto['nombre']) ?></h5>
+                                        <p class="card-text product-info"><?= e($producto['descripcion']) ?></p>
                                         <p class="card-text product-info">$<?php echo number_format($producto['precio'], 0, ',', '.'); ?></p>
-                                        <button onclick="<?php echo isset($_SESSION['id_usuario']) ? "agregarAlCarrito('" . $producto['nombre'] . "', " . $producto['precio'] . ", '" . $producto['imagen'] . "', '" . $producto['descripcion'] . "', " . $producto['cantidad'] . ");" : "window.location.href='../login.php'"; ?>" class="btn btn-primary">
+                                        <button onclick="<?= e(accion_agregar($producto)) ?>" class="btn btn-primary">
                                             <i class="fas fa-shopping-cart"></i> Agregar al Carrito
                                         </button>
                                     </div>
