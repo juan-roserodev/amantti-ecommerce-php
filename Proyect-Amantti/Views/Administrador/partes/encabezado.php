@@ -3,7 +3,7 @@
 $menu = [
     'productos' => ['Productos', '#d6173c'],
     'categorias' => ['Categorías', '#b87445'],
-    'proveedores' => ['Proveedores', '#3f6bff'],
+    'proveedores' => ['Proveedores', '#4d78ff'],
     'usuarios' => ['Usuarios', '#8cddb8'],
     'facturas' => ['Facturas', '#ffd24a'],
     'detalle_factura' => ['Detalle de facturas', '#7c4df0'],

@@ -41,7 +41,7 @@ CREATE TABLE `categorias` (
 INSERT INTO `categorias` (`id`, `nombre`, `estado`, `color`) VALUES
 (1, 'Labiales', 1, '#d6173c'),
 (2, 'Bases', 1, '#b87445'),
-(3, 'Delineadores', 1, '#3f6bff'),
+(3, 'Delineadores', 1, '#4d78ff'),
 (4, 'Correctores', 1, '#8cddb8'),
 (5, 'Polvos', 1, '#ffd24a'),
 (6, 'Pestañinas', 1, '#7c4df0'),

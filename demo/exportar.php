@@ -32,7 +32,7 @@ function sacar(string $pagina): string
 
     $html = cambiar($html, '<a href="Views/login.php">Entrar</a>', '');
     $html = cambiar($html, '<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"');
-    $html = cambiar($html, '<header class="barra">', '<p class="demostracion">Es una demostración: nada se cobra ni se envía. <a href="/">Volver al portafolio</a></p>' . PHP_EOL . '    <header class="barra">');
+    $html = cambiar($html, '<header class="barra">', '<aside class="demostracion" aria-label="Aviso">Es una demostración: nada se cobra ni se envía. <a href="/">Volver al portafolio</a></aside>' . PHP_EOL . '    <header class="barra">');
     $html = cambiar($html, 'los pedidos se guardan, pero no se cobran ni se envían', 'nada se cobra ni se envía');
 
     return cambiar($html, '</body>', '    <script src="Js/demo.js"></script>' . PHP_EOL . '</body>');
