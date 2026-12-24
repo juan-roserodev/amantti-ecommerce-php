@@ -1,0 +1,37 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  permisos:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: clave-de-prueba
+          MARIADB_DATABASE: amantti
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_CLAVE: clave-de-prueba
+    steps:
+      - uses: actions/checkout@v7
+      - name: Revisar que todos los archivos PHP se puedan leer
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Cargar los datos de ejemplo
+        run: mysql -h 127.0.0.1 -u root -p"$DB_CLAVE" amantti < amantti.sql
+      - name: Probar los permisos del panel
+        run: |
+          php -S 127.0.0.1:8000 > /dev/null 2>&1 &
+          sleep 1
+          php pruebas/permisos.php http://127.0.0.1:8000
