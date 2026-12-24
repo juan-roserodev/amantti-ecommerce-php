@@ -39,15 +39,34 @@ function token_valido(): bool
     return is_string($_POST['token'] ?? null) && hash_equals(token(), $_POST['token']);
 }
 
-/** Lo que hace el botón «Agregar al carrito»: sin sesión, lleva a iniciarla. */
-function accion_agregar(array $producto): string
+/** 50000 -> "$50.000", como se escriben los precios en Colombia. */
+function precio(int|float|string $valor): string
 {
-    if (!isset($_SESSION['id_usuario'])) {
-        return "window.location.href='" . ruta('Views/login.php') . "'";
+    return '$' . number_format((float) $valor, 0, ',', '.');
+}
+
+/** ¿Es un color escrito como #rrggbb? Se revisa antes de ponerlo en un atributo style. */
+function color_valido(mixed $color): bool
+{
+    return is_string($color) && preg_match('/^#[0-9a-f]{6}$/i', $color) === 1;
+}
+
+/** Negro o blanco, el que mejor se lea encima de ese color (fórmula de contraste de WCAG). */
+function texto_sobre(string $color): string
+{
+    $luz = 0;
+    foreach ([[1, 0.2126], [3, 0.7152], [5, 0.0722]] as [$desde, $peso]) {
+        $canal = hexdec(substr($color, $desde, 2)) / 255;
+        $luz += $peso * ($canal <= 0.04045 ? $canal / 12.92 : (($canal + 0.055) / 1.055) ** 2.4);
     }
 
-    // json_encode arma cada dato como un valor de JavaScript válido, aunque traiga comillas.
-    $datos = [$producto['nombre'], (int) $producto['precio'], $producto['imagen'], $producto['descripcion'], (int) $producto['cantidad']];
+    return ($luz + 0.05) / 0.05 > 1.05 / ($luz + 0.05) ? '#131016' : '#ffffff';
+}
 
-    return 'agregarAlCarrito(' . implode(', ', array_map(fn ($dato) => json_encode($dato, JSON_UNESCAPED_UNICODE), $datos)) . ')';
+/** El atributo style de una categoría: su tono y el color del texto que va encima. */
+function tono(mixed $color): string
+{
+    $color = color_valido($color) ? $color : '#7c4df0';
+
+    return "--tono: $color; --sobre: " . texto_sobre($color);
 }
