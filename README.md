@@ -1,31 +1,34 @@
 # Amantti, tienda de maquillaje en PHP y MySQL
 
-Una tienda con catálogo, bolsa y pedidos, y un panel para administrarla. La portada es una paleta de sombras abierta: cada categoría es un tono, y ese tono la acompaña en el catálogo, en la bolsa y en el panel.
+Una tienda con catálogo, pedidos y un panel para administrarla. La portada es una cosmetiquera: lo que uno escoge va cayendo adentro y la etiqueta dice cuánto suma. En el catálogo se dice con cuánto se cuenta, y la tienda muestra lo que alcanza.
 
-**[Ver la demostración](https://juan-roserodev.github.io/amantti/)** (es la tienda sin servidor: se puede recorrer y armar la bolsa, pero el pedido no se guarda)
+**[Ver la demostración](https://juan-roserodev.github.io/amantti/)** (es la tienda sin servidor: se puede recorrer y armar la cosmetiquera, pero el pedido no se guarda)
 
 [![Pruebas](https://github.com/juan-roserodev/amantti-ecommerce-php/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juan-roserodev/amantti-ecommerce-php/actions/workflows/pruebas.yml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green?style=flat)](LICENSE)
 
-![Portada de la tienda: un estuche de maquillaje con ocho tonos, uno por categoría](docs/captura.png)
+![Portada de la tienda: una cosmetiquera morada acolchada con tres productos que asoman y el total del look](docs/captura.png)
 
 La hice **solo**, como uno de mis primeros proyectos. En diciembre de 2026 volví sobre ella con lo que aprendí en el trabajo: cerré el panel a quien no es administrador, hice que los pedidos se guarden de verdad y rediseñé la tienda y el panel.
 
 | Catálogo | Panel |
 |---|---|
-| ![Franjas de Delineadores y Correctores, cada una de su color](docs/catalogo.png) | ![Lista de productos del panel](docs/panel.png) |
+| ![El catálogo con un presupuesto de 50 mil: 13 de 16 productos, la cuenta y cuánto queda](docs/catalogo.png) | ![Lista de productos del panel](docs/panel.png) |
 
 ## Qué hace
 
 **La tienda**
-- Catálogo por categorías. El color de cada una se elige en el panel, y el texto se pone negro o blanco según cuál se lea mejor encima.
-- Bolsa que se abre desde cualquier página. En el navegador solo se guarda qué productos y cuántos; los precios siempre salen de la base de datos.
+- **¿Con cuánto cuentas?** Con 20, 50 o 100 mil, el catálogo muestra lo que alcanza y avisa cuánto se pasa de ahí. Al lado va la cuenta, con un semáforo que dice cuánto queda y qué más cabe.
+- **Looks listos:** combinaciones con la suma hecha, que se llevan de un toque. Si un producto se agota, su look deja de salir.
+- **Los más pedidos** salen de las facturas, no de una lista fija.
+- Búsqueda por producto o marca, sin importar tildes.
+- La cosmetiquera se abre desde cualquier página. En el navegador solo se guarda qué productos y cuántos; los precios siempre salen de la base de datos.
 - Pedidos con forma de pago, y una página donde cada cliente ve los suyos.
 - Registro e inicio de sesión.
 
 **El panel**
 - Al entrar muestra lo que necesita atención: qué se está acabando, los últimos pedidos y lo que más se vende.
-- Productos (con carga de imágenes), categorías, proveedores, usuarios, roles y estados.
+- Productos (con carga de imágenes), categorías con su color, proveedores, usuarios, roles y estados.
 - Facturas y su detalle.
 
 ## Cómo se guarda un pedido
@@ -51,14 +54,14 @@ Si un producto no alcanza, se deshace todo y el cliente ve cuál fue.
 amantti-ecommerce-php/
 ├── amantti.sql            la base de datos con datos de ejemplo
 ├── demo/                  saca la copia que funciona sin servidor
-├── pruebas/               permisos del panel y pedidos
+├── pruebas/               looks, permisos del panel y pedidos
 └── Proyect-Amantti/
-    ├── Views/Cliente/        tienda, pedido y mis pedidos; partes/ tiene lo común
+    ├── Views/Cliente/        portada, catálogo, pedido y mis pedidos; partes/ tiene lo común
     ├── Views/Administrador/  el panel
     ├── Formularios/          crear y editar
     ├── CRUD/                 guardar lo de los formularios
     ├── Suministros/          conexión, acceso, catálogo, pedidos y ayudas
-    └── Css/ Js/ Img/ Videos/ Fuentes/
+    └── Css/ Js/ Img/ Fuentes/
 ```
 
 ## Correrlo con XAMPP
@@ -95,15 +98,16 @@ Cuentas de prueba, con datos inventados:
 Con el proyecto corriendo y los datos recién importados:
 
 ```bash
+php pruebas/catalogo.php http://localhost/amantti-ecommerce-php
 php pruebas/permisos.php http://localhost/amantti-ecommerce-php
 php pruebas/pedidos.php  http://localhost/amantti-ecommerce-php
 ```
 
-La primera abre las 18 páginas del panel sin sesión, como cliente y como administrador. La segunda hace pedidos buenos y malos, y revisa en la base de datos el total, el detalle y las existencias. GitHub Actions corre las dos en cada cambio.
+La primera revisa que las cuentas de los looks y los más pedidos sean ciertos. La segunda abre las 18 páginas del panel sin sesión, como cliente y como administrador. La tercera hace pedidos buenos y malos, y mira en la base de datos el total, el detalle y las existencias. GitHub Actions corre las tres en cada cambio.
 
 ## Créditos
 
-Proyecto individual y de práctica: los pedidos no se cobran ni se envían. Las fotos de los productos son de sus marcas y se usan solo como ejemplo. Las fuentes Shrikhand y Hanken Grotesk tienen licencia SIL Open Font; están en `Fuentes/`.
+Proyecto individual y de práctica: los pedidos no se cobran ni se envían. Las fotos de los productos son de sus marcas y se usan solo como ejemplo. La fuente Archivo tiene licencia SIL Open Font; está en `Fuentes/`.
 
 **Juan David Rosero Reyes**, desarrollador web full stack en Cali.
 [Portafolio](https://juan-roserodev.github.io/) | [LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com)
