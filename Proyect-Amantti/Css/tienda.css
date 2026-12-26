@@ -524,6 +524,24 @@ p {
     grid-area: 1 / 2 / span 2;
 }
 
+/* Cuando la cosmetiquera es angosta, el botón baja: al lado se montaría sobre el total */
+@container (max-width: 500px) {
+    .cosmetiquera__tela {
+        aspect-ratio: auto;
+        padding: 17cqw 4.5cqw 5cqw;
+    }
+
+    .cosmetiquera__etiqueta {
+        padding: 14px 16px 16px;
+    }
+
+    .cosmetiquera__etiqueta .boton {
+        grid-area: auto;
+        grid-column: 1 / -1;
+        margin-top: 12px;
+    }
+}
+
 .cosmetiquera :focus-visible {
     outline-color: #fff;
 }
@@ -1546,21 +1564,6 @@ p {
     .botones .boton {
         flex: 1 1 auto;
         padding-inline: 18px;
-    }
-
-    .cosmetiquera__etiqueta {
-        padding: 14px 16px 16px;
-    }
-
-    .cosmetiquera__tela {
-        aspect-ratio: auto;
-        padding: 17cqw 4.5cqw 5cqw;
-    }
-
-    .cosmetiquera__etiqueta .boton {
-        grid-area: auto;
-        grid-column: 1 / -1;
-        margin-top: 12px;
     }
 
     .organizador {
