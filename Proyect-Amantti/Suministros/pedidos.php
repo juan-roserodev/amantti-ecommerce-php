@@ -21,7 +21,7 @@ function crear_pedido(mysqli $conexion, int $usuario, array $cantidades, string 
         throw new PedidoRechazado('Escoge una forma de pago.');
     }
     if ($cantidades === [] || count($cantidades) > 50) {
-        throw new PedidoRechazado('Tu bolsa está vacía.');
+        throw new PedidoRechazado('Tu cosmetiquera está vacía.');
     }
     ksort($cantidades); // siempre en el mismo orden, para que dos pedidos a la vez no se bloqueen entre sí
 
@@ -40,7 +40,7 @@ function crear_pedido(mysqli $conexion, int $usuario, array $cantidades, string 
             $producto = $leer->get_result()->fetch_assoc();
 
             if (!$producto || (int) $producto['estado'] !== 1 || $cuantos < 1) {
-                throw new PedidoRechazado('Uno de los productos ya no está disponible. Recarga la página para ver tu bolsa al día.');
+                throw new PedidoRechazado('Uno de los productos ya no está disponible. Recarga la página para ver tu cosmetiquera al día.');
             }
             if ($cuantos > (int) $producto['cantidad']) {
                 throw new PedidoRechazado("De {$producto['nombre']} quedan {$producto['cantidad']}. Ajusta la cantidad e inténtalo otra vez.");

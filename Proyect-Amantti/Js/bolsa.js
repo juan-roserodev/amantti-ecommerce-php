@@ -1,5 +1,5 @@
 /*
-  La bolsa de compras.
+  Lo que el cliente va escogiendo: su cosmetiquera.
   En el navegador solo se guarda qué productos y cuántos ({ "14": 2 }). El nombre, el precio y
   lo que queda vienen siempre del servidor, así nadie ve un precio viejo ni puede cambiarlo.
 */
@@ -54,8 +54,15 @@ function agregar(id) {
     }
     bolsa[id] = lleva + 1;
     guardarBolsa();
-    avisar(`${producto.nombre} en tu bolsa`);
+    avisar(`${producto.nombre} en tu cosmetiquera`);
     return true;
+}
+
+/* Un look agrega lo que falte; lo que ya estaba no se repite. */
+function llevarLook(ids) {
+    ids.filter((id) => !bolsa[id]).forEach((id) => (bolsa[id] = 1));
+    guardarBolsa();
+    avisar('El look completo está en tu cosmetiquera');
 }
 
 function cambiarCantidad(id, cuantos) {
@@ -64,9 +71,9 @@ function cambiarCantidad(id, cuantos) {
     guardarBolsa();
 }
 
-/* Un renglón de la bolsa. Lo usan el cajón y la página del pedido. */
+/* Un renglón de la lista. Lo usan el cajón y la página del pedido. */
 function renglon(id, cuantos) {
-    const { nombre, precio, imagen, cantidad, color } = PRODUCTOS[id];
+    const { nombre, precio, imagen, cantidad } = PRODUCTOS[id];
     const li = document.createElement('li');
     li.className = 'renglon';
     li.innerHTML = `
@@ -80,7 +87,6 @@ function renglon(id, cuantos) {
                 <button type="button" data-paso="1" ${cuantos >= cantidad ? 'disabled' : ''}>+</button>
             </span>
         </div>`;
-    li.querySelector('.renglon__foto').style.backgroundColor = color;
     li.querySelector('img').src = imagen;
     li.querySelector('strong').textContent = nombre; // textContent: el nombre nunca se interpreta como HTML
     li.querySelectorAll('[data-paso]').forEach((boton) => {
@@ -112,26 +118,32 @@ function pintarBolsa() {
             lista.append(vacia);
         }
     });
-    document.querySelector('[data-ir-a-pagar]').toggleAttribute('hidden', !cuantos);
+    document.querySelectorAll('[data-ir-a-pagar]').forEach((enlace) => enlace.toggleAttribute('hidden', !cuantos));
+
+    // Cada botón dice si ese producto ya está adentro, y cuántos.
+    document.querySelectorAll('[data-agregar]').forEach((boton) => {
+        const { nombre } = PRODUCTOS[boton.dataset.agregar];
+        const lleva = bolsa[boton.dataset.agregar];
+        boton.classList.toggle('boton--puesto', Boolean(lleva));
+        boton.innerHTML = lleva ? `Otro más <span class="boton__cuenta">${lleva}</span>` : 'Agregar';
+        // Quien usa lector de pantalla oye de qué producto es cada botón.
+        const detalle = document.createElement('span');
+        detalle.className = 'oculto';
+        detalle.textContent = lleva ? `, ${nombre}` : ` ${nombre} a la cosmetiquera`;
+        boton.append(detalle);
+    });
 }
 
 document.addEventListener('click', (evento) => {
-    const boton = evento.target.closest('[data-agregar]');
+    const boton = evento.target.closest('[data-agregar], [data-look]');
     if (boton) {
-        const id = boton.dataset.agregar;
-        if (!agregar(id)) return;
-        // El botón de la bolsa toma el tono de lo último que entró.
-        const { color } = PRODUCTOS[id];
-        const enBarra = document.querySelector('[data-abrir-bolsa]');
-        enBarra.style.setProperty('--tono', color);
-        enBarra.classList.remove('barra__bolsa--entra');
-        void enBarra.offsetWidth;
-        enBarra.classList.add('barra__bolsa--entra');
+        if (boton.dataset.look) llevarLook(boton.dataset.look.split(','));
+        else if (!agregar(boton.dataset.agregar)) return;
 
-        boton.dataset.texto ??= boton.textContent;
-        boton.textContent = 'En tu bolsa';
-        clearTimeout(boton.reloj);
-        boton.reloj = setTimeout(() => (boton.textContent = boton.dataset.texto), 1400);
+        const enBarra = document.querySelector('[data-abrir-bolsa]');
+        enBarra.classList.remove('barra__bolsa--entra');
+        void enBarra.offsetWidth; // obliga al navegador a empezar la animación de nuevo
+        enBarra.classList.add('barra__bolsa--entra');
         return;
     }
     if (evento.target.closest('[data-abrir-bolsa]')) cajon.showModal();

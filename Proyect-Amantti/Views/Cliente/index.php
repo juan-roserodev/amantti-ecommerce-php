@@ -3,102 +3,76 @@ require_once '../../Suministros/ayudas.php';
 require_once '../../Suministros/conexion.php';
 require_once '../../Suministros/catalogo.php';
 
-$titulo = 'Amantti | Maquillaje para todos los tonos';
+$titulo = 'Amantti | Maquillaje que cabe en tu presupuesto';
 $catalogo = catalogo($conexion);
-
-// Los videos muestran productos que están en la tienda; si uno se desactiva, su video no sale.
-$videos = [
-    ['archivo' => 'rubor', 'producto' => 14, 'texto' => 'El rubor, con la yema de los dedos'],
-    ['archivo' => 'delineado', 'producto' => 6, 'texto' => 'La cola del delineado, de una'],
-    ['archivo' => 'polvos', 'producto' => 9, 'texto' => 'Los polvos, al final y sin arrastrar'],
-];
-$por_id = productos_para_bolsa($catalogo);
+$productos = productos_para_bolsa($catalogo);
+$descripciones = array_column(array_merge(...array_column($catalogo, 'productos')), 'descripcion', 'id');
+$looks = looks($productos);
 
 require 'partes/encabezado.php';
 ?>
 
     <main id="contenido">
-        <!-- La portada es una paleta de sombras abierta: el espejo arriba y un godet por categoría -->
-        <section class="estuche" aria-labelledby="titulo">
-            <div class="espejo">
-                <div class="espejo__texto">
-                    <h1 id="titulo">Maquillaje para todos los tonos</h1>
-                    <p>Escoge un color de la paleta y te llevo a lo que hay.</p>
-                </div>
-                <div class="espejo__fotos" aria-hidden="true">
-                    <img class="foto-paleta" src="<?= ruta('Img/paleta-huda.webp') ?>" width="427" height="425" alt="">
-                    <img class="foto-labial" src="<?= ruta('Img/labial-trendy.webp') ?>" width="188" height="292" alt="">
-                    <img class="foto-polvos" src="<?= ruta('Img/polvos-ruby-rose.webp') ?>" width="443" height="231" alt="">
-                </div>
+        <section class="portada" aria-labelledby="titulo">
+            <div class="portada__texto">
+                <h1 id="titulo">Maquillaje que cabe en tu cosmetiquera y en tu presupuesto</h1>
+                <p>Desde <?= precio(min(array_column($productos, 'precio'))) ?>. Ve echando lo que te gusta y mira cuánto llevas antes de pedir.</p>
+                <p class="botones">
+                    <a class="boton" href="<?= ruta('Views/Cliente/catalogo.php') ?>">Ver el catálogo</a>
+                    <a class="boton boton--linea" href="#looks">Ver looks listos</a>
+                </p>
             </div>
-            <nav aria-label="Categorías">
-                <ul class="godets">
-                    <?php foreach ($catalogo as $categoria) : ?>
-                        <li>
-                            <a class="godet" href="#categoria-<?= $categoria['id'] ?>" style="<?= tono($categoria['color']) ?>">
-                                <span class="godet__polvo"><span class="godet__sello"></span></span>
-                                <?= e($categoria['nombre']) ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </nav>
+            <?php $muestra = $looks[0] ?? null; require 'partes/cosmetiquera.php'; ?>
         </section>
 
-        <!-- El catálogo: una franja por categoría, del color de su godet -->
-        <div id="catalogo">
-            <?php foreach ($catalogo as $categoria) : ?>
-                <section class="franja" id="categoria-<?= $categoria['id'] ?>" style="<?= tono($categoria['color']) ?>" aria-labelledby="nombre-<?= $categoria['id'] ?>">
-                    <h2 class="franja__nombre" id="nombre-<?= $categoria['id'] ?>"><?= e($categoria['nombre']) ?></h2>
-                    <ul class="franja__productos">
-                        <?php foreach ($categoria['productos'] as $producto) : ?>
-                            <li class="producto">
-                                <img class="producto__foto" src="<?= ruta('Img/' . e($producto['imagen'])) ?>" alt="" loading="lazy">
-                                <div class="producto__datos">
-                                    <h3><?= e($producto['nombre']) ?></h3>
-                                    <p><?= e($producto['descripcion']) ?></p>
-                                    <p class="producto__precio"><?= precio($producto['precio']) ?>
-                                        <?php if ($producto['cantidad'] > 0 && $producto['cantidad'] <= 5) : ?>
-                                            <small>Quedan <?= (int) $producto['cantidad'] ?></small>
-                                        <?php endif; ?>
-                                    </p>
-                                    <?php if ($producto['cantidad'] > 0) : ?>
-                                        <button class="boton" type="button" data-agregar="<?= (int) $producto['id'] ?>" aria-label="Agregar <?= e($producto['nombre']) ?> a la bolsa">Agregar</button>
-                                    <?php else : ?>
-                                        <button class="boton" type="button" disabled>Agotado</button>
-                                    <?php endif; ?>
-                                </div>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </section>
-            <?php endforeach; ?>
-        </div>
-
-        <section class="videos" id="videos" aria-labelledby="titulo-videos">
-            <div class="videos__texto">
-                <h2 id="titulo-videos">Míralo puesto</h2>
-                <p>Paso a paso, con productos del catálogo.</p>
-            </div>
-            <ul class="videos__lista">
-                <?php foreach ($videos as $video) : ?>
-                    <?php if (!isset($por_id[$video['producto']])) continue; ?>
-                    <li class="video">
-                        <video controls preload="none" playsinline poster="<?= ruta("Videos/{$video['archivo']}.webp") ?>" aria-label="Video: <?= e($video['texto']) ?>">
-                            <source src="<?= ruta("Videos/{$video['archivo']}.mp4") ?>" type="video/mp4">
-                        </video>
-                        <h3><?= e($video['texto']) ?></h3>
-                        <button class="boton boton--claro" type="button" data-agregar="<?= $video['producto'] ?>">Agregar <?= e($por_id[$video['producto']]['nombre']) ?></button>
+        <!-- El organizador: una casilla de acrílico por categoría -->
+        <section class="seccion" aria-labelledby="titulo-categorias">
+            <h2 id="titulo-categorias">¿Qué te falta en la cosmetiquera?</h2>
+            <ul class="organizador">
+                <?php foreach ($catalogo as $categoria) : ?>
+                    <li>
+                        <a class="casilla" href="<?= ruta('Views/Cliente/catalogo.php') ?>?categoria=<?= $categoria['id'] ?>">
+                            <span class="casilla__productos" aria-hidden="true">
+                                <?php foreach (array_slice($categoria['productos'], 0, 2) as $producto) : ?>
+                                    <img src="<?= $productos[$producto['id']]['imagen'] ?>" alt="" loading="lazy" style="--alto: <?= $productos[$producto['id']]['alto'] ?>">
+                                <?php endforeach; ?>
+                            </span>
+                            <span class="casilla__frente">
+                                <strong><?= e($categoria['nombre']) ?></strong>
+                                desde <?= precio(min(array_column($categoria['productos'], 'precio'))) ?>
+                            </span>
+                        </a>
                     </li>
                 <?php endforeach; ?>
-                <li class="video">
-                    <video controls preload="none" playsinline poster="<?= ruta('Videos/look-completo.webp') ?>" aria-label="Video: el look completo, de principio a fin">
-                        <source src="<?= ruta('Videos/look-completo.mp4') ?>" type="video/mp4">
-                    </video>
-                    <h3>El look completo, de principio a fin</h3>
-                </li>
+            </ul>
+        </section>
+
+        <section class="seccion seccion--papel" aria-labelledby="titulo-pedidos">
+            <h2 id="titulo-pedidos">Los más pedidos</h2>
+            <ul class="vitrina">
+                <?php foreach (mas_pedidos($conexion, 4) as $id) : ?>
+                    <li class="tarjeta">
+                        <span class="tarjeta__foto"><img src="<?= $productos[$id]['imagen'] ?>" alt="" loading="lazy" style="--alto: <?= $productos[$id]['alto'] ?>"></span>
+                        <h3><?= e($productos[$id]['nombre']) ?></h3>
+                        <p><?= e($descripciones[$id]) ?></p>
+                        <div class="tarjeta__pie">
+                            <strong class="precio"><?= precio($productos[$id]['precio']) ?></strong>
+                            <button class="boton boton--linea" type="button" data-agregar="<?= (int) $id ?>">Agregar</button>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+
+        <section class="seccion" id="looks" aria-labelledby="titulo-looks">
+            <h2 id="titulo-looks">Looks listos para llevar</h2>
+            <p class="seccion__texto">Productos que van bien juntos, con la cuenta hecha.</p>
+            <ul class="looks">
+                <?php foreach (array_slice($looks, 0, 3) as $look) : ?>
+                    <?php require 'partes/look.php'; ?>
+                <?php endforeach; ?>
             </ul>
         </section>
     </main>
 
-<?php require 'partes/pie.php'; ?>
+<?php $scripts = '<script src="' . ruta('Js/cosmetiquera.js') . '"></script>'; require 'partes/pie.php'; ?>

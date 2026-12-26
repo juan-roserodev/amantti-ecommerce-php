@@ -9,7 +9,6 @@ require 'Cliente/partes/encabezado.php';
 ?>
 
     <main class="acceso hoja" id="contenido">
-        <?php require 'Cliente/partes/paleta.php'; ?>
         <div class="acceso__formulario">
             <h1>Entrar</h1>
             <?php if ($login_error) : ?>
@@ -29,7 +28,7 @@ require 'Cliente/partes/encabezado.php';
                         <button class="campo__ver" type="button" data-ver="clave" aria-pressed="false">Ver</button>
                     </div>
                 </div>
-                <button class="boton boton--rojo" type="submit" name="logueo">Entrar</button>
+                <button class="boton" type="submit" name="logueo">Entrar</button>
             </form>
             <p>¿Primera vez? <a href="register.php">Crea tu cuenta</a></p>
         </div>

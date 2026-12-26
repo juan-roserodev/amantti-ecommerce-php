@@ -24,13 +24,13 @@ require 'partes/encabezado.php';
                         <label><input type="radio" name="metodo" value="<?= e($metodo) ?>" <?= $i === 0 ? 'checked' : '' ?>> <?= e($metodo) ?></label>
                     <?php endforeach; ?>
                 </fieldset>
-                <p class="bolsa__total"><span>Total</span> <strong data-total>$0</strong></p>
+                <p class="total"><span>Total</span> <strong data-total>$0</strong></p>
                 <p class="error" data-error role="alert" hidden></p>
                 <?php if ($sesion) : ?>
-                    <button class="boton boton--rojo" type="submit" data-confirmar>Confirmar el pedido</button>
+                    <button class="boton" type="submit" data-confirmar>Confirmar el pedido</button>
                 <?php else : ?>
-                    <a class="boton boton--rojo" data-confirmar href="<?= ruta('Views/login.php') ?>?volver=carrito">Entrar para confirmar</a>
-                    <p>Tu bolsa te espera: al entrar vuelves a esta página.</p>
+                    <a class="boton" data-confirmar href="<?= ruta('Views/login.php') ?>?volver=carrito">Entrar para confirmar</a>
+                    <p>Lo que escogiste te espera: al entrar vuelves a esta página.</p>
                 <?php endif; ?>
             </div>
         </form>
@@ -38,8 +38,8 @@ require 'partes/encabezado.php';
         <section class="recibo" id="recibo" hidden>
             <h1 tabindex="-1">Pedido <span data-numero></span> recibido</h1>
             <p>Quedó guardado con tu cuenta y ya lo ve quien administra la tienda. Como es una tienda de práctica, no se cobra ni se envía.</p>
-            <a class="boton" href="<?= ruta('Views/Cliente/pedidos.php') ?>">Ver mis pedidos</a>
-            <a class="boton boton--rojo" href="<?= ruta('Views/Cliente/index.php') ?>">Volver a la tienda</a>
+            <a class="boton boton--linea" href="<?= ruta('Views/Cliente/pedidos.php') ?>">Ver mis pedidos</a>
+            <a class="boton" href="<?= ruta('Views/Cliente/index.php') ?>">Volver a la tienda</a>
         </section>
     </main>
 

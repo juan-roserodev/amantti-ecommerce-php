@@ -1,5 +1,5 @@
 // Lo que hacen todas las páginas del panel: la tabla, los avisos y desactivar un registro.
-const COLOR = { confirmButtonColor: '#d6173c', cancelButtonColor: '#5c5466' };
+const COLOR = { confirmButtonColor: '#6a45a0', cancelButtonColor: '#4a5272' };
 
 const tabla = document.getElementById('table_responsive');
 if (tabla) {
