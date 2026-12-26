@@ -1,14 +1,14 @@
 <?php
 // Cabecera y menú del panel. La página que lo incluye define antes $titulo y, si está en el menú, $seccion.
 $menu = [
-    'productos' => ['Productos', '#d6173c'],
-    'categorias' => ['Categorías', '#b87445'],
-    'proveedores' => ['Proveedores', '#4d78ff'],
-    'usuarios' => ['Usuarios', '#8cddb8'],
-    'facturas' => ['Facturas', '#ffd24a'],
-    'detalle_factura' => ['Detalle de facturas', '#7c4df0'],
-    'roles' => ['Roles', '#ff86b3'],
-    'estados' => ['Estados', '#f26b2e'],
+    'productos' => ['Productos', '#b02a3c'],
+    'categorias' => ['Categorías', '#9a6a36'],
+    'proveedores' => ['Proveedores', '#2465ae'],
+    'usuarios' => ['Usuarios', '#17734a'],
+    'facturas' => ['Facturas', '#e9b872'],
+    'detalle_factura' => ['Detalle de facturas', '#8b66c4'],
+    'roles' => ['Roles', '#b8426a'],
+    'estados' => ['Estados', '#be4f14'],
 ];
 $seccion ??= '';
 ?>
@@ -30,7 +30,7 @@ $seccion ??= '';
 <body data-token="<?= token() ?>">
     <header class="lado navbar navbar-expand-lg">
         <a class="marca" href="<?= ruta('Views/Administrador/index_admin.php') ?>">
-            <svg class="marca__mariposa" aria-hidden="true"><use href="<?= ruta('Img/mariposa.svg') ?>#mariposa"></use></svg>
+            <svg class="marca__mariposa" viewBox="0 0 123 128" aria-hidden="true"><use href="<?= ruta('Img/mariposa.svg') ?>#mariposa"></use></svg>
             Amantti
         </a>
         <button class="lado__abrir" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false">Menú</button>

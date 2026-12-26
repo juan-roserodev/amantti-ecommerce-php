@@ -15,7 +15,6 @@ require 'Cliente/partes/encabezado.php';
 ?>
 
     <main class="acceso hoja" id="contenido">
-        <?php require 'Cliente/partes/paleta.php'; ?>
         <div class="acceso__formulario">
             <h1>Crea tu cuenta</h1>
             <?php if ($error) : ?>
@@ -42,7 +41,7 @@ require 'Cliente/partes/encabezado.php';
                     </div>
                     <small id="ayuda-clave">8 caracteres o más, con mayúscula, minúscula y número.</small>
                 </div>
-                <button class="boton boton--rojo" type="submit">Crear cuenta</button>
+                <button class="boton" type="submit">Crear cuenta</button>
             </form>
             <p>¿Ya tienes una? <a href="login.php">Entra aquí</a></p>
         </div>

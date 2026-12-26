@@ -60,13 +60,13 @@ function texto_sobre(string $color): string
         $luz += $peso * ($canal <= 0.04045 ? $canal / 12.92 : (($canal + 0.055) / 1.055) ** 2.4);
     }
 
-    return ($luz + 0.05) / 0.05 > 1.05 / ($luz + 0.05) ? '#131016' : '#ffffff';
+    return ($luz + 0.05) / 0.05 > 1.05 / ($luz + 0.05) ? '#14213d' : '#ffffff';
 }
 
 /** El atributo style de una categoría: su tono y el color del texto que va encima. */
 function tono(mixed $color): string
 {
-    $color = color_valido($color) ? $color : '#7c4df0';
+    $color = color_valido($color) ? $color : '#6a45a0';
 
     return "--tono: $color; --sobre: " . texto_sobre($color);
 }

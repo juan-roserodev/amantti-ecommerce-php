@@ -1,30 +1,28 @@
 /*
-  Panel de Amantti. Misma identidad de la tienda: el estuche negro a un lado y, sobre
-  fondo claro, los productos encima del tono de su categoría (--tono).
+  Panel de Amantti. La misma letra y los mismos colores de la tienda: el menú es la tela morada
+  de la cosmetiquera y los productos van encima del color de su categoría (--tono).
   Va después de Bootstrap y de DataTables, y ajusta lo que traen de fábrica.
 */
 
 @font-face {
-    font-family: "Shrikhand";
-    src: url("../Fuentes/shrikhand.woff2") format("woff2");
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Hanken Grotesk";
-    src: url("../Fuentes/hanken-grotesk.woff2") format("woff2");
-    font-weight: 100 900;
+    font-family: "Archivo";
+    src: url("../Fuentes/archivo.woff2") format("woff2");
+    font-weight: 400 800;
+    font-stretch: 100% 120%;
     font-display: swap;
 }
 
 :root {
-    --estuche: #131016;
-    --borde: #3b3441;
-    --linea: #ddd7e6;
-    --fondo: #f2eff7;
-    --rojo: #d6173c;
-    --rojo-hondo: #ab0e2d;
-    --letrero: "Shrikhand", Georgia, serif;
+    --tela: #35205c;
+    --tela-clara: #523683;
+    --tinta: #14213d;
+    --suave: #4a5272;
+    --borde: #857ea3;
+    --linea: #d9d3e8;
+    --fondo: #eae7f3;
+    --papel: #faf9fd;
+    --morado: #6a45a0;
+    --error: #b02a3c;
 }
 
 body {
@@ -32,8 +30,8 @@ body {
     grid-template-columns: 250px minmax(0, 1fr);
     min-height: 100dvh;
     background: var(--fondo);
-    color: var(--estuche);
-    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    color: var(--tinta);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
     font-size: 1.0625rem;
 }
 
@@ -43,7 +41,7 @@ a {
 }
 
 :focus-visible {
-    outline: 3px solid var(--rojo);
+    outline: 3px solid var(--morado);
     outline-offset: 2px;
 }
 
@@ -57,7 +55,7 @@ a {
     align-items: stretch;
     height: 100dvh;
     padding: 22px 14px;
-    background: var(--estuche);
+    background: var(--tela);
     color: #fff;
 }
 
@@ -70,20 +68,17 @@ a {
     align-items: center;
     gap: 8px;
     padding: 0 10px 20px;
-    font-family: var(--letrero);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.02em;
     line-height: 1;
     text-decoration: none;
 }
 
 .marca__mariposa {
-    width: 34px;
-    height: 36px;
-    fill: currentColor;
-}
-
-.marca__mariposa use {
-    transform: scale(0.276);
+    width: 32px;
+    fill: #e9b872;
 }
 
 .lado__abrir {
@@ -119,16 +114,16 @@ a {
     height: 20px;
     border-radius: 6px;
     background: var(--tono);
-    box-shadow: 0 0 0 1.5px #6b6372, inset 0 2px 3px rgb(0 0 0 / 0.35);
+    box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55), inset 0 2px 3px rgb(0 0 0 / 0.35);
 }
 
 .lado__menu a:hover {
-    background: var(--borde);
+    background: var(--tela-clara);
 }
 
 .lado__menu a[aria-current] {
     background: #fff;
-    color: var(--estuche);
+    color: var(--tinta);
     font-weight: 650;
 }
 
@@ -136,7 +131,7 @@ a {
     display: grid;
     gap: 6px;
     padding: 16px 10px 0;
-    border-top: 2px solid var(--borde);
+    border-top: 2px solid var(--tela-clara);
 }
 
 .lado__sesion span {
@@ -162,10 +157,11 @@ a {
 .titulo h1,
 .aviso h1 {
     margin: 0;
-    font-family: var(--letrero);
-    font-size: clamp(2.2rem, 3.6vw, 3.25rem);
-    font-weight: 400;
-    line-height: 1;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
 }
 
 .titulo p {
@@ -186,25 +182,29 @@ a {
     min-height: 46px;
     padding: 8px 24px;
     border: 0;
-    border-radius: 999px;
-    background: var(--rojo);
+    border-radius: 13px;
+    background: var(--morado);
     color: #fff;
     font-weight: 650;
     text-decoration: none;
 }
 
 .boton:hover {
-    background: var(--rojo-hondo);
+    background: var(--tela);
+}
+
+.boton + .boton {
+    margin-left: 8px;
 }
 
 .boton.claro {
     background: none;
-    box-shadow: inset 0 0 0 2px var(--estuche);
-    color: var(--estuche);
+    box-shadow: inset 0 0 0 2px var(--tinta);
+    color: var(--tinta);
 }
 
 .boton.claro:hover {
-    background: var(--estuche);
+    background: var(--tinta);
     color: #fff;
 }
 
@@ -346,7 +346,7 @@ table.dataTable {
 
 table.dataTable > thead > tr > th {
     padding: 10px 26px 10px 10px;
-    border-bottom: 2px solid var(--estuche);
+    border-bottom: 2px solid var(--tinta);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -360,7 +360,7 @@ table.dataTable > tbody > tr > td {
 }
 
 table.dataTable > tbody > tr:hover > td {
-    background: #f8f6fb;
+    background: #f3effa;
 }
 
 .numero {
@@ -389,7 +389,7 @@ table.dataTable > tbody > tr:hover > td {
 /* El inactivo cambia de forma y no solo de color */
 .estado.inactivo::before {
     background: none;
-    box-shadow: inset 0 0 0 2px #756c80;
+    box-shadow: inset 0 0 0 2px var(--borde);
 }
 
 .acciones {
@@ -409,7 +409,7 @@ table.dataTable > tbody > tr:hover > td {
 }
 
 .accion:hover {
-    color: var(--rojo);
+    color: var(--morado);
 }
 
 .accion.inactivo {
@@ -420,7 +420,7 @@ table.dataTable > tbody > tr:hover > td {
 .dataTables_wrapper .dataTables_length select {
     min-height: 42px;
     padding: 6px 14px;
-    border: 1.5px solid #756c80;
+    border: 1.5px solid var(--borde);
     border-radius: 10px;
     background-color: #fff;
 }
@@ -437,7 +437,7 @@ table.dataTable > tbody > tr:hover > td {
 .dataTables_wrapper .dataTables_paginate .paginate_button {
     border: 0 !important;
     border-radius: 10px;
-    color: var(--estuche) !important;
+    color: var(--tinta) !important;
 }
 
 .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
@@ -446,7 +446,7 @@ table.dataTable > tbody > tr:hover > td {
 
 .dataTables_wrapper .dataTables_paginate .paginate_button.current,
 .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    background: var(--estuche) !important;
+    background: var(--tinta) !important;
     color: #fff !important;
 }
 
@@ -463,7 +463,7 @@ table.dataTable > tbody > tr:hover > td {
 .form-control,
 .form-select {
     min-height: 48px;
-    border: 1.5px solid #756c80;
+    border: 1.5px solid var(--borde);
     border-radius: 12px;
     color: inherit;
     font-size: 1.0625rem;
@@ -471,8 +471,8 @@ table.dataTable > tbody > tr:hover > td {
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--rojo);
-    box-shadow: 0 0 0 3px rgb(214 23 60 / 0.25);
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgb(106 69 160 / 0.28);
 }
 
 .form-control-color {
@@ -504,8 +504,8 @@ table.dataTable > tbody > tr:hover > td {
 
 .error {
     padding: 12px 16px;
-    border-left: 4px solid var(--rojo);
-    background: #fde9ed;
+    border-left: 4px solid var(--error);
+    background: #fbe5e8;
 }
 
 /* ---------- Avisos ---------- */
@@ -516,12 +516,12 @@ table.dataTable > tbody > tr:hover > td {
 }
 
 .swal2-title {
-    font-family: var(--letrero);
-    font-weight: 400 !important;
+    font-weight: 800 !important;
+    font-stretch: 110%;
 }
 
 .swal2-styled {
-    border-radius: 999px !important;
+    border-radius: 13px !important;
 }
 
 body.aviso {
@@ -530,7 +530,7 @@ body.aviso {
     place-items: center;
     margin: 0;
     padding: 24px;
-    background: var(--estuche);
+    background: var(--tela);
     color: #fff;
 }
 
@@ -564,7 +564,7 @@ body.aviso {
 
     .marca {
         padding: 0;
-        font-size: 1.5rem;
+        font-size: 1.375rem;
     }
 
     .lado__abrir {
@@ -572,8 +572,8 @@ body.aviso {
         min-height: 42px;
         padding: 4px 18px;
         border: 0;
-        border-radius: 999px;
-        background: var(--borde);
+        border-radius: 11px;
+        background: var(--tela-clara);
         color: #fff;
         font-weight: 650;
     }

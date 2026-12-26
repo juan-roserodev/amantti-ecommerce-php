@@ -21,8 +21,8 @@ require '../Views/Administrador/partes/encabezado.php';
                 </div>
                 <div class="mb-4 col-12">
                     <label for="Color" class="form-label">Tono en la tienda</label>
-                    <input type="color" class="form-control form-control-color" name="color" id="Color" value="#7c4df0" required>
-                    <div class="form-text">Con este color se pintan su casilla en la paleta y su franja del catálogo.</div>
+                    <input type="color" class="form-control form-control-color" name="color" id="Color" value="#6a45a0" required>
+                    <div class="form-text">Con este color se distingue en el panel.</div>
                 </div>
                 <div class="mb-4 col-12">
                     <label for="Estado" class="form-label">Estado</label>

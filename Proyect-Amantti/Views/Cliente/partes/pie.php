@@ -4,16 +4,16 @@
         <p>Hecha por <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>. <a href="https://github.com/juan-roserodev/amantti-ecommerce-php">Ver el código</a></p>
     </footer>
 
-    <!-- La bolsa: un cajón que se abre desde cualquier página de la tienda -->
+    <!-- La cosmetiquera: un cajón que se abre desde cualquier página de la tienda -->
     <dialog class="bolsa" id="bolsa" aria-labelledby="titulo-bolsa">
         <div class="bolsa__cabeza">
-            <h2 id="titulo-bolsa">Tu bolsa</h2>
-            <button type="button" class="bolsa__cerrar" data-cerrar-bolsa>Cerrar</button>
+            <h2 id="titulo-bolsa">Tu cosmetiquera</h2>
+            <button type="button" class="enlace" data-cerrar-bolsa>Cerrar</button>
         </div>
         <ul class="bolsa__lista" data-lista-bolsa></ul>
         <div class="bolsa__pie">
-            <p class="bolsa__total"><span>Total</span> <strong data-total>$0</strong></p>
-            <a class="boton boton--rojo" href="<?= ruta('Views/Cliente/carrito.php') ?>" data-ir-a-pagar>Hacer el pedido</a>
+            <p class="total"><span>Total</span> <strong data-total>$0</strong></p>
+            <a class="boton" href="<?= ruta('Views/Cliente/carrito.php') ?>" data-ir-a-pagar>Hacer el pedido</a>
         </div>
     </dialog>
 

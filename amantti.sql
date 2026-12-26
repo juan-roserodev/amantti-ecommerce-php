@@ -31,7 +31,7 @@ CREATE TABLE `categorias` (
   `id` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `estado` int(11) NOT NULL,
-  `color` char(7) NOT NULL DEFAULT '#7c4df0' COMMENT 'Tono con el que se pinta la categoría en la tienda'
+  `color` char(7) NOT NULL DEFAULT '#6a45a0' COMMENT 'Color con el que se distingue la categoría en el panel'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -39,14 +39,14 @@ CREATE TABLE `categorias` (
 --
 
 INSERT INTO `categorias` (`id`, `nombre`, `estado`, `color`) VALUES
-(1, 'Labiales', 1, '#d6173c'),
-(2, 'Bases', 1, '#b87445'),
-(3, 'Delineadores', 1, '#4d78ff'),
-(4, 'Correctores', 1, '#8cddb8'),
-(5, 'Polvos', 1, '#ffd24a'),
-(6, 'Pestañinas', 1, '#7c4df0'),
-(7, 'Rubores', 1, '#ff86b3'),
-(8, 'Paletas', 1, '#f26b2e');
+(1, 'Labiales', 1, '#b02a3c'),
+(2, 'Bases', 1, '#9a6a36'),
+(3, 'Delineadores', 1, '#2465ae'),
+(4, 'Correctores', 1, '#17734a'),
+(5, 'Polvos', 1, '#e9b872'),
+(6, 'Pestañinas', 1, '#6a45a0'),
+(7, 'Rubores', 1, '#b8426a'),
+(8, 'Paletas', 1, '#be4f14');
 
 -- --------------------------------------------------------
 

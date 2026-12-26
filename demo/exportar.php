@@ -14,7 +14,7 @@ $proyecto = dirname(__DIR__) . '/Proyect-Amantti/';
 $compartir = <<<HTML
 <meta property="og:type" content="website">
     <meta property="og:title" content="Amantti, tienda de maquillaje en PHP y MySQL">
-    <meta property="og:description" content="Demostración: escoge un tono, arma tu bolsa y haz un pedido de prueba.">
+    <meta property="og:description" content="Demostración: di con cuánto cuentas, arma tu cosmetiquera y haz un pedido de prueba.">
     <meta property="og:url" content="https://juan-roserodev.github.io/amantti/">
     <meta property="og:image" content="https://juan-roserodev.github.io/amantti/compartir.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -36,8 +36,12 @@ function sacar(string $pagina): string
     global $sitio, $raiz, $compartir;
     $html = file_get_contents("$sitio/Proyect-Amantti/$pagina");
 
-    // Las direcciones absolutas pasan a relativas, también las del JSON de la bolsa (con \/).
-    $html = str_replace(["{$raiz}Views/Cliente/index.php", "{$raiz}Views/Cliente/carrito.php"], ['./', 'pedido.html'], $html);
+    // Las direcciones absolutas pasan a relativas, también las del JSON de los productos (con \/).
+    $html = str_replace(
+        ["{$raiz}Views/Cliente/index.php", "{$raiz}Views/Cliente/catalogo.php", "{$raiz}Views/Cliente/carrito.php"],
+        ['./', 'catalogo.html', 'pedido.html'],
+        $html,
+    );
     $html = str_replace([$raiz, str_replace('/', '\/', $raiz)], '', $html);
 
     $html = cambiar($html, '<a href="Views/login.php">Entrar</a>', '');
@@ -56,23 +60,24 @@ function copiar(string $desde, string $hasta): void
     }
 }
 
-foreach (['Css', 'Fuentes', 'Img', 'Videos'] as $carpeta) {
+foreach (['Css', 'Fuentes', 'Img'] as $carpeta) {
     copiar($proyecto . $carpeta, "$salida/$carpeta");
 }
 unlink("$salida/Css/panel.css");
 @mkdir("$salida/Js");
-foreach (['bolsa.js', 'pedido.js'] as $archivo) {
+foreach (['bolsa.js', 'cosmetiquera.js', 'catalogo.js', 'pedido.js'] as $archivo) {
     copy($proyecto . "Js/$archivo", "$salida/Js/$archivo");
 }
 copy(__DIR__ . '/demo.js', "$salida/Js/demo.js");
 copy(__DIR__ . '/compartir.png', "$salida/compartir.png");
 
 file_put_contents("$salida/index.html", sacar('Views/Cliente/index.php'));
+file_put_contents("$salida/catalogo.html", sacar('Views/Cliente/catalogo.php'));
 
 $pedido = sacar('Views/Cliente/carrito.php');
-$pedido = preg_replace('/<a class="boton boton--rojo" data-confirmar.*?<\/p>/s', '<button class="boton boton--rojo" type="submit" data-confirmar>Confirmar el pedido</button>', $pedido, -1, $botones);
+$pedido = preg_replace('/<a class="boton" data-confirmar.*?<\/p>/s', '<button class="boton" type="submit" data-confirmar>Confirmar el pedido</button>', $pedido, -1, $botones);
 $pedido = preg_replace('/<p>Quedó guardado con tu cuenta.*?<\/p>/s', '<p>Con el servidor, aquí queda guardado, se descuenta del inventario y lo ve quien administra la tienda.</p>', $pedido, -1, $textos);
-$pedido = preg_replace('/\s*<a class="boton" href="Views\/Cliente\/pedidos.php">.*?<\/a>/s', '', $pedido, -1, $enlaces);
+$pedido = preg_replace('/\s*<a class="boton boton--linea" href="Views\/Cliente\/pedidos.php">.*?<\/a>/s', '', $pedido, -1, $enlaces);
 $pedido = preg_replace('/name="token" value="[0-9a-f]+"/', 'name="token" value=""', $pedido);
 if ([$botones, $textos, $enlaces] !== [1, 1, 1]) {
     fwrite(STDERR, 'La página del pedido cambió: revisa este archivo.' . PHP_EOL);
