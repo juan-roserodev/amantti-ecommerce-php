@@ -34,6 +34,8 @@ jobs:
         run: |
           php -S 127.0.0.1:8000 > /dev/null 2>&1 &
           sleep 1
+      - name: Probar los looks y los más pedidos
+        run: php pruebas/catalogo.php http://127.0.0.1:8000
       - name: Probar los permisos del panel
         run: php pruebas/permisos.php http://127.0.0.1:8000
       - name: Probar los pedidos
